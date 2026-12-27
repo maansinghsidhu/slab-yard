@@ -1,0 +1,12 @@
+SlabYard is the ultimate zero-ad offline concrete yardage, rebar grid, and pour bid estimator built specifically for flatwork contractors, concrete finishers, and solo-business general builders.
+
+BUILT FOR THE MUD
+Say goodbye to full-screen interstitial ads on job sites, forced subscriptions for basic footing math, and data loss when switching apps. SlabYard delivers lightning-fast takeoff math with zero ads and 100% offline reliability.
+
+KEY FEATURES:
+- Monolithic Slab & Footing Takeoff: Calculate cubic yards instantly for rectangular, L-shaped, and thickened-edge monolithic slabs, continuous strip footings, and cylindrical Sonotube piers with adjustable waste factors.
+- Rebar Grid Mat Calculator: Size #3, #4, and #5 rebar grids on 12", 16", 18", or 24" O.C. spacing with ASTM lap-splice lengths, tie wire, and bar chair counts.
+- Bag & Truck Splits: Instant conversion to 40lb, 60lb, and 80lb pre-mix bag counts or ready-mix truck split loads (9-10 yd³) with slump adjustments.
+- Interactive Rebar & Slab Canvas: Drag and visualize slab depth, haunch width, and rebar mats in real time.
+- Glance Home Screen Widget & Pour Timer: Track active job cubic yards, ready-mix truck arrivals, and set-time windows directly from your home screen.
+- Pro PDF Bids & AI Sketch Takeoff: Upgrade to Pro for client-ready branded PDF pour bids, multi-device cloud sync via Firebase, and multimodal Firebase AI Logic (gemini-2.5-flash) sketch takeoff.

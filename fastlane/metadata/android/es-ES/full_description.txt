@@ -1,0 +1,11 @@
+SlabYard es la herramienta definitiva sin anuncios y 100% offline para calcular metros cúbicos de hormigón, mallas de acero (varillas) y presupuestos de vaciado para contratistas y profesionales de la construcción.
+
+DISEÑADO PARA LA OBRA
+Olvídate de los molestos anuncios a pleno sol, las suscripciones abusivas y la pérdida de datos al cambiar de aplicación. SlabYard ofrece cálculos instantáneos y fiables sin conexión.
+
+CARACTERÍSTICAS PRINCIPALES:
+- Metrado de losas y zapatas: Calcula yardas o metros cúbicos para losas monolíticas con bordes ensanchados, zapatas corridas y pilares cilíndricos con factores de desperdicio ajustables.
+- Calculadora de malla de acero: Estima varillas #3, #4 y #5 en rejillas con solapes ASTM, alambre de atar y separadores.
+- Conversión a sacos y camiones: Cantidades exactas en sacos de premezcla o división de camiones tolva.
+- Lienzo interactivo y Widget: Visualiza perfiles de losa y controla tiempos de vaciado con el widget de pantalla de inicio.
+- Funciones Pro: Exporta presupuestos PDF profesionales con tu logotipo y utiliza IA multimodal para interpretar croquis.

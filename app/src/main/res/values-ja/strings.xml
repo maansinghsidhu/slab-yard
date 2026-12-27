@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabYard</string>
+    <string name="widget_name">SlabYard アクティブ打設</string>
+    <string name="widget_description">現在の立米数、ミキサー車の振り分けを表示し、打設タイマーを開始します。</string>
+    <string name="notification_channel_pour_timer">打設スケジュールタイマー</string>
+    <string name="notification_channel_pour_timer_desc">生コンミキサー車の到着と硬化時間を追跡します。</string>
+    <string name="shortcut_slab_short">新規スラブ</string>
+    <string name="shortcut_slab_long">モノリススラブを計算</string>
+    <string name="shortcut_pier_short">ボイド管</string>
+    <string name="shortcut_pier_long">ソノチューブ基礎を計算</string>
+    <string name="shortcut_ledger_short">積算台帳</string>
+    <string name="shortcut_ledger_long">コンクリート見積台帳を開く</string>
+    <string name="tab_takeoff">数量計算</string>
+    <string name="tab_ledger">台帳</string>
+    <string name="tab_mix_ai">配合 &amp; AI</string>
+    <string name="tab_sync_pro">同期 &amp; Pro</string>
+    <string name="action_save_pour">打設を保存</string>
+    <string name="action_share_dispatch">配車</string>
+    <string name="action_pour_timer">打設タイマー</string>
+</resources>

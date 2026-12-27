@@ -1,0 +1,1 @@
+Rilascio iniziale di SlabYard: calcolo offline del calcestruzzo senza pubblicità.

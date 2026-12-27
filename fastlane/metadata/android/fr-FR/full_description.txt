@@ -1,0 +1,11 @@
+SlabYard est l'outil indispensable sans publicité et 100% hors-ligne pour calculer les volumes de béton, les treillis soudés et chiffrer vos chantiers de dalles et fondations.
+
+CONÇU POUR LE TERRAIN
+Oubliez les pubs intempestives et les abonnements hors de prix. SlabYard offre des calculs de cubage instantanés et une fiabilité totale sans connexion Internet.
+
+FONCTIONNALITÉS CLÉS :
+- Dalles et Semelles : Calculs instantanés de mètres cubes pour dalles monolithiques, fondations filantes et piliers avec taux de perte réglables.
+- Calculateur de Treillis / Armatures : Évaluation précise des barres d'acier, longueurs de recouvrement et cales d'espacement.
+- Camions et Sacs : Conversion en sacs de prémélange ou tournées de toupies.
+- Widget et Minuteur de Coulage : Suivi en direct du chantier depuis l'écran d'accueil.
+- Version Pro : Devis PDF personnalisés et prise de notes par IA.

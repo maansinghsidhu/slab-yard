@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabYard</string>
+    <string name="widget_name">SlabYard 实时浇筑</string>
+    <string name="widget_description">显示当前方量、罐车分配并启动浇筑定时器。</string>
+    <string name="notification_channel_pour_timer">浇筑进度定时器</string>
+    <string name="notification_channel_pour_timer_desc">追踪混凝土罐车到达及初凝时间窗口。</string>
+    <string name="shortcut_slab_short">新建楼板</string>
+    <string name="shortcut_slab_long">计算整体式基础底板</string>
+    <string name="shortcut_pier_short">圆柱桩</string>
+    <string name="shortcut_pier_long">计算Sonotube圆柱基础</string>
+    <string name="shortcut_ledger_short">报价台账</string>
+    <string name="shortcut_ledger_long">打开混凝土浇筑报价台账</string>
+    <string name="tab_takeoff">工程量</string>
+    <string name="tab_ledger">台账</string>
+    <string name="tab_mix_ai">配合比 &amp; AI</string>
+    <string name="tab_sync_pro">同步 &amp; Pro</string>
+    <string name="action_save_pour">保存浇筑</string>
+    <string name="action_share_dispatch">调度</string>
+    <string name="action_pour_timer">浇筑计时器</string>
+</resources>

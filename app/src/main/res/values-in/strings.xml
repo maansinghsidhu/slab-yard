@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabYard</string>
+    <string name="widget_name">SlabYard Pengecoran Aktif</string>
+    <string name="widget_description">Menampilkan yard kubik aktif, pembagian truk, dan meluncurkan Timer Pengecoran.</string>
+    <string name="notification_channel_pour_timer">Timer Jadwal Pengecoran</string>
+    <string name="notification_channel_pour_timer_desc">Melacak kedatangan truk ready-mix dan jendela pengerasan beton.</string>
+    <string name="shortcut_slab_short">Plat Baru</string>
+    <string name="shortcut_slab_long">Hitung Plat Monolitik</string>
+    <string name="shortcut_pier_short">Sonotube</string>
+    <string name="shortcut_pier_long">Hitung Pilar Sonotube</string>
+    <string name="shortcut_ledger_short">Buku Penawaran</string>
+    <string name="shortcut_ledger_long">Buka Buku Penawaran Pengecoran</string>
+    <string name="tab_takeoff">Volume</string>
+    <string name="tab_ledger">Buku</string>
+    <string name="tab_mix_ai">Campuran &amp; AI</string>
+    <string name="tab_sync_pro">Sync &amp; Pro</string>
+    <string name="action_save_pour">Simpan Pengecoran</string>
+    <string name="action_share_dispatch">Kirim</string>
+    <string name="action_pour_timer">Timer Pengecoran</string>
+</resources>
