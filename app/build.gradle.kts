@@ -137,6 +137,11 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
+// Prevent concurrent Room schema writes when assembleRelease & assembleDebug run in parallel.
+tasks.matching { it.name == "kspReleaseKotlin" }.configureEach {
+    mustRunAfter("kspDebugKotlin")
+}
+
 detekt {
     buildUponDefaultConfig = true
     allRules = false
