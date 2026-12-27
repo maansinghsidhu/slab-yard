@@ -54,54 +54,54 @@ class FirebaseAiTakeoffRepository(
         }
 
     override suspend fun parsePhotoToTakeoff(imageUri: Uri?): AiTakeoffDraft = withContext(Dispatchers.IO) {
-            if (imageUri == null) {
-                return@withContext buildOfflineSampleTakeoff()
-            }
-            val bitmap = decodeScaledBitmap(imageUri)
-            if (bitmap == null) {
-                return@withContext buildOfflineSampleTakeoff().copy(
-                    sourceLabel = "Offline Fallback (Image unreadable)",
-                )
-            }
-            if (FirebaseApp.getApps(context).isEmpty()) {
-                return@withContext buildOfflineSampleTakeoff().copy(
-                    sourceLabel = "Offline Sketch Parser (Firebase unprovisioned in CI)",
-                )
-            }
-
-            runCatching {
-                val model =
-                    Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel(
-                        modelName = "gemini-2.5-flash",
-                        generationConfig =
-                            generationConfig {
-                                responseMimeType = "application/json"
-                                temperature = 0.2f
-                            },
-                    )
-                val prompt =
-                    "Analyze this construction slab sketch or concrete supplier batch ticket. " +
-                        "Return strict JSON with keys: title, shape (RECTANGULAR_SLAB, L_SHAPED_SLAB, " +
-                        "MONOLITHIC_SLAB, STRIP_FOOTING, SONOTUBE_PIER), lengthFt, widthFt, thicknessIn, " +
-                        "haunchWidthIn, haunchDepthIn, pierDiameterIn, pierDepthIn, pierCount, " +
-                        "rebarSize (NO_3, NO_4, NO_5), rebarSpacingIn (12, 16, 18, 24), " +
-                        "pricePerYardUsd, psiRating, summary."
-                val response =
-                    model.generateContent(
-                        content {
-                            image(bitmap)
-                            text(prompt)
-                        },
-                    )
-                val rawText = response.text.orEmpty()
-                val payload = json.decodeFromString<AiTakeoffPayload>(extractJsonObject(rawText))
-                payload.toDraft(sourceLabel = "Gemini 2.5 Flash (Firebase AI Logic)")
-            }.getOrElse { error ->
-                buildOfflineSampleTakeoff().copy(
-                    sourceLabel = "Offline Fallback (${error.javaClass.simpleName})",
-                )
-            }
+        if (imageUri == null) {
+            return@withContext buildOfflineSampleTakeoff()
         }
+        val bitmap = decodeScaledBitmap(imageUri)
+        if (bitmap == null) {
+            return@withContext buildOfflineSampleTakeoff().copy(
+                sourceLabel = "Offline Fallback (Image unreadable)",
+            )
+        }
+        if (FirebaseApp.getApps(context).isEmpty()) {
+            return@withContext buildOfflineSampleTakeoff().copy(
+                sourceLabel = "Offline Sketch Parser (Firebase unprovisioned in CI)",
+            )
+        }
+
+        runCatching {
+            val model =
+                Firebase.ai(backend = GenerativeBackend.googleAI()).generativeModel(
+                    modelName = "gemini-2.5-flash",
+                    generationConfig =
+                        generationConfig {
+                            responseMimeType = "application/json"
+                            temperature = 0.2f
+                        },
+                )
+            val prompt =
+                "Analyze this construction slab sketch or concrete supplier batch ticket. " +
+                    "Return strict JSON with keys: title, shape (RECTANGULAR_SLAB, L_SHAPED_SLAB, " +
+                    "MONOLITHIC_SLAB, STRIP_FOOTING, SONOTUBE_PIER), lengthFt, widthFt, thicknessIn, " +
+                    "haunchWidthIn, haunchDepthIn, pierDiameterIn, pierDepthIn, pierCount, " +
+                    "rebarSize (NO_3, NO_4, NO_5), rebarSpacingIn (12, 16, 18, 24), " +
+                    "pricePerYardUsd, psiRating, summary."
+            val response =
+                model.generateContent(
+                    content {
+                        image(bitmap)
+                        text(prompt)
+                    },
+                )
+            val rawText = response.text.orEmpty()
+            val payload = json.decodeFromString<AiTakeoffPayload>(extractJsonObject(rawText))
+            payload.toDraft(sourceLabel = "Gemini 2.5 Flash (Firebase AI Logic)")
+        }.getOrElse { error ->
+            buildOfflineSampleTakeoff().copy(
+                sourceLabel = "Offline Fallback (${error.javaClass.simpleName})",
+            )
+        }
+    }
 
     override fun buildOfflineSampleTakeoff(): AiTakeoffDraft =
         AiTakeoffDraft(

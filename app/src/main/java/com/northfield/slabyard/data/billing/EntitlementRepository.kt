@@ -77,6 +77,8 @@ class PlayBillingEntitlementRepository(
     override val state: StateFlow<EntitlementState> = _state.asStateFlow()
 
     private val cachedDetails = mutableMapOf<String, ProductDetails>()
+    @Volatile
+    private var localPreviewOverride: Boolean? = null
 
     private val purchasesUpdatedListener =
         PurchasesUpdatedListener { billingResult, purchases ->
@@ -113,15 +115,16 @@ class PlayBillingEntitlementRepository(
     init {
         scope.launch {
             preferencesDataStore.preferencesFlow.collect { prefs ->
+                val effectivePreview = localPreviewOverride ?: prefs.isDebugPreviewPro
                 _state.update { current ->
                     val label =
                         when {
                             current.hasPlayPurchase -> current.activePlanLabel
-                            prefs.isDebugPreviewPro -> "Pro Preview (Test)"
+                            effectivePreview -> "Pro Preview (Test)"
                             else -> "Free Offline"
                         }
                     current.copy(
-                        isDebugPreviewPro = prefs.isDebugPreviewPro,
+                        isDebugPreviewPro = effectivePreview,
                         activePlanLabel = label,
                     )
                 }
@@ -217,6 +220,7 @@ class PlayBillingEntitlementRepository(
     }
 
     override suspend fun setDebugPreviewPro(enabled: Boolean) {
+        localPreviewOverride = enabled
         _state.update { current ->
             current.copy(
                 isDebugPreviewPro = enabled,

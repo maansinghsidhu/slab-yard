@@ -2,6 +2,7 @@ package com.northfield.slabyard.ui
 
 import android.app.Application
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -52,6 +53,7 @@ class SlabYardUiTest {
         composeRule.onNodeWithTag("top_pro_badge_button").performClick()
         composeRule.onNodeWithTag("pro_upgrade_sheet").assertIsDisplayed()
         composeRule.onNodeWithTag("debug_pro_preview_toggle").performScrollTo().performClick()
+        composeRule.onNodeWithTag("debug_pro_preview_toggle").assertIsOn()
         composeRule.onNodeWithText("Close").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("PRO ACTIVE").fetchSemanticsNodes().isNotEmpty()
