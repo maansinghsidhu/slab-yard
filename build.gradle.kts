@@ -19,9 +19,14 @@ subprojects {
             target("src/**/*.kt")
             ktlint("1.4.1").editorConfigOverride(
                 mapOf(
+                    "ktlint_code_style" to "intellij_idea",
                     "max_line_length" to "120",
                     "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
                     "ktlint_standard_no-wildcard-imports" to "disabled",
+                    "ktlint_standard_indent" to "disabled",
+                    "ktlint_standard_blank-line-before-declaration" to "disabled",
+                    "ktlint_standard_function-expression-body" to "disabled",
+                    "ktlint_standard_string-template-indent" to "disabled",
                     "ktlint_standard_class-signature" to "disabled",
                     "ktlint_standard_function-signature" to "disabled",
                     "ktlint_standard_multiline-expression-wrapping" to "disabled",
