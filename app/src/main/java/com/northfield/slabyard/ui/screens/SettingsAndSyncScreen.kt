@@ -3,6 +3,7 @@ package com.northfield.slabyard.ui.screens
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -155,7 +156,7 @@ private fun CrewCloudSyncCard(
     onSyncNow: () -> Unit,
     onRestoreFromCloud: () -> Unit,
 ) {
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
     val colors = MaterialTheme.colorScheme
     Surface(
         color = colors.surfaceContainer,

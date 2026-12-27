@@ -1,5 +1,6 @@
 package com.northfield.slabyard.widget
 
+import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -90,8 +91,15 @@ object PourTimerNotificationHelper {
                 .addAction(0, "Finish", completeIntent)
                 .build()
 
-        runCatching {
-            NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
+        try {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+                PackageManager.PERMISSION_GRANTED
+            ) {
+                NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
+            }
+        } catch (_: SecurityException) {
+            // Permission revoked mid-flight; timer remains active in-app.
         }
     }
 
