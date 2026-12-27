@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabYard</string>
+    <string name="widget_name">SlabYard Getto Attivo</string>
+    <string name="widget_description">Mostra metri cubi attivi, divisione betoniere e avvia il timer di getto.</string>
+    <string name="notification_channel_pour_timer">Timer di Getto</string>
+    <string name="notification_channel_pour_timer_desc">Traccia l\'arrivo delle betoniere e i tempi di presa del calcestruzzo.</string>
+    <string name="shortcut_slab_short">Nuova Platea</string>
+    <string name="shortcut_slab_long">Calcola Platea Monolitica</string>
+    <string name="shortcut_pier_short">Sonotubo</string>
+    <string name="shortcut_pier_long">Calcola Pali in Cartone</string>
+    <string name="shortcut_ledger_short">Registro Offerte</string>
+    <string name="shortcut_ledger_long">Apri Registro Offerte Calcestruzzo</string>
+    <string name="tab_takeoff">Computo</string>
+    <string name="tab_ledger">Registro</string>
+    <string name="tab_mix_ai">Miscela &amp; IA</string>
+    <string name="tab_sync_pro">Sync &amp; Pro</string>
+    <string name="action_save_pour">Salva Getto</string>
+    <string name="action_share_dispatch">Spedisci</string>
+    <string name="action_pour_timer">Timer Getto</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabYard</string>
+    <string name="widget_name">SlabYard Aktiver Guss</string>
+    <string name="widget_description">Zeigt aktive Kubikmeter, LKW-Aufteilung und startet den Gieß-Timer.</string>
+    <string name="notification_channel_pour_timer">Gieß-Timer</string>
+    <string name="notification_channel_pour_timer_desc">Überwacht die Ankunft von Fahrmischern und Beton-Abbindezeiten.</string>
+    <string name="shortcut_slab_short">Neue Platte</string>
+    <string name="shortcut_slab_long">Monolithische Platte Berechnen</string>
+    <string name="shortcut_pier_short">Sonotube</string>
+    <string name="shortcut_pier_long">Sonotube-Pfeiler Berechnen</string>
+    <string name="shortcut_ledger_short">Angebotstagebuch</string>
+    <string name="shortcut_ledger_long">Beton-Angebotstagebuch Öffnen</string>
+    <string name="tab_takeoff">Aufmass</string>
+    <string name="tab_ledger">Tagebuch</string>
+    <string name="tab_mix_ai">Mischung &amp; KI</string>
+    <string name="tab_sync_pro">Sync &amp; Pro</string>
+    <string name="action_save_pour">Guss Speichern</string>
+    <string name="action_share_dispatch">Disponieren</string>
+    <string name="action_pour_timer">Gieß-Timer</string>
+</resources>

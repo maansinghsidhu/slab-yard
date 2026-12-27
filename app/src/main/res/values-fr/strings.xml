@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabYard</string>
+    <string name="widget_name">SlabYard Coulage Active</string>
+    <string name="widget_description">Affiche les mètres cubes actifs, les camions et lance le minuteur de coulage.</string>
+    <string name="notification_channel_pour_timer">Minuteur de Coulage</string>
+    <string name="notification_channel_pour_timer_desc">Suit l\'arrivée des camions toupies et la prise du béton.</string>
+    <string name="shortcut_slab_short">Nouvelle Dalle</string>
+    <string name="shortcut_slab_long">Calculer Dalle Monolithique</string>
+    <string name="shortcut_pier_short">Sonotube</string>
+    <string name="shortcut_pier_long">Calculer Poteaux Sonotube</string>
+    <string name="shortcut_ledger_short">Registre</string>
+    <string name="shortcut_ledger_long">Ouvrir le Registre de Béton</string>
+    <string name="tab_takeoff">Métré</string>
+    <string name="tab_ledger">Registre</string>
+    <string name="tab_mix_ai">Mélange &amp; IA</string>
+    <string name="tab_sync_pro">Sync &amp; Pro</string>
+    <string name="action_save_pour">Enregistrer</string>
+    <string name="action_share_dispatch">Expédier</string>
+    <string name="action_pour_timer">Minuteur</string>
+</resources>

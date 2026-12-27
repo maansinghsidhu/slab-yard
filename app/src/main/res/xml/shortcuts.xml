@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_monolithic_slab"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_slab"
+        android:shortcutShortLabel="@string/shortcut_slab_short"
+        android:shortcutLongLabel="@string/shortcut_slab_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.slabyard"
+            android:targetClass="com.northfield.slabyard.MainActivity">
+            <extra
+                android:name="com.northfield.slabyard.OPEN_SHAPE"
+                android:value="MONOLITHIC_SLAB" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="sonotube_piers"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_pier"
+        android:shortcutShortLabel="@string/shortcut_pier_short"
+        android:shortcutLongLabel="@string/shortcut_pier_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.slabyard"
+            android:targetClass="com.northfield.slabyard.MainActivity">
+            <extra
+                android:name="com.northfield.slabyard.OPEN_SHAPE"
+                android:value="SONOTUBE_PIER" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="bid_ledger"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_ledger"
+        android:shortcutShortLabel="@string/shortcut_ledger_short"
+        android:shortcutLongLabel="@string/shortcut_ledger_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.slabyard"
+            android:targetClass="com.northfield.slabyard.MainActivity">
+            <extra
+                android:name="com.northfield.slabyard.OPEN_TAB"
+                android:value="LEDGER" />
+        </intent>
+    </shortcut>
+</shortcuts>

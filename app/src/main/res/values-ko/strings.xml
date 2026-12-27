@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabYard</string>
+    <string name="widget_name">SlabYard 액티브 타설</string>
+    <string name="widget_description">활성 입방야드, 레미콘 트럭 배분을 표시하고 타설 타이머를 실행합니다.</string>
+    <string name="notification_channel_pour_timer">타설 스케줄 타이머</string>
+    <string name="notification_channel_pour_timer_desc">레미콘 트럭 도착 및 콘크리트 양생 시간을 추적합니다.</string>
+    <string name="shortcut_slab_short">새 슬래브</string>
+    <string name="shortcut_slab_long">온통기초 슬래브 계산</string>
+    <string name="shortcut_pier_short">지중보/기둥</string>
+    <string name="shortcut_pier_long">지중보 기초 말뚝 계산</string>
+    <string name="shortcut_ledger_short">견적 대장</string>
+    <string name="shortcut_ledger_long">콘크리트 견적 대장 열기</string>
+    <string name="tab_takeoff">물량산출</string>
+    <string name="tab_ledger">대장</string>
+    <string name="tab_mix_ai">배합 &amp; AI</string>
+    <string name="tab_sync_pro">동기화 &amp; Pro</string>
+    <string name="action_save_pour">타설 저장</string>
+    <string name="action_share_dispatch">배차</string>
+    <string name="action_pour_timer">타설 타이머</string>
+</resources>

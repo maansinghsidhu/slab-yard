@@ -1,0 +1,11 @@
+SlabYard, müteahhitler ve inşaat profesyonelleri için geliştirilmiş reklamsız, %100 çevrimdışı çalışabilen beton metrajı, demir donatı ve döküm teklif hesaplama aracıdır.
+
+SAHA İÇİN TASARLANDI
+Şantiyede internet arama derdine son. SlabYard, internet bağlantısı gerektirmeden anında ve güvenilir hesaplamalar sunar.
+
+TEMEL ÖZELLİKLER:
+- Döşeme & Temel Metrajı: Monolitik döşemeler, sürekli temeller ve silindirik kolonlar için anında metreküp hesabı.
+- Donatı Izgarası Hesaplayıcı: Çelik hasır/demir ihtiyaçlarını, bindirme paylarını ve paspayı adetlerini belirleyin.
+- Kamyon & Torba Dağılımı: Hazır beton kamyonu veya hazır karışım torba sayısını tam olarak hesaplayın.
+- Ana Ekran Widget'ı & Döküm Zamanlayıcısı: Aktif dökümleri ve beton priz sürelerini ana ekrandan takip edin.
+- Pro Özellikler: Profesyonel PDF teklifleri ve yapay zeka destekli kroki analizi.

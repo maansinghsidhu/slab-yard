@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabYard</string>
+    <string name="widget_name">SlabYard Proceso Activo</string>
+    <string name="widget_description">Muestra los metros cúbicos activos, división de camiones e inicia el temporizador de vaciado.</string>
+    <string name="notification_channel_pour_timer">Temporizador de Vaciado</string>
+    <string name="notification_channel_pour_timer_desc">Rastrea la llegada de camiones de hormigón y ventanas de fraguado.</string>
+    <string name="shortcut_slab_short">Nueva Losa</string>
+    <string name="shortcut_slab_long">Calcular Losa Monolítica</string>
+    <string name="shortcut_pier_short">Sonotubo</string>
+    <string name="shortcut_pier_long">Calcular Pilares Sonotubo</string>
+    <string name="shortcut_ledger_short">Libro de Ofertas</string>
+    <string name="shortcut_ledger_long">Abrir Libro de Ofertas de Hormigón</string>
+    <string name="tab_takeoff">Metrado</string>
+    <string name="tab_ledger">Libro</string>
+    <string name="tab_mix_ai">Mezcla e IA</string>
+    <string name="tab_sync_pro">Sinc y Pro</string>
+    <string name="action_save_pour">Guardar Vaciado</string>
+    <string name="action_share_dispatch">Despachar</string>
+    <string name="action_pour_timer">Temporizador</string>
+</resources>

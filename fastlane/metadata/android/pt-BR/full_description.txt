@@ -1,0 +1,11 @@
+O SlabYard é o estimador definitivo sem anúncios e 100% offline de volume de concreto, malhas de aço e propostas de lançamento para empreiteiros e construtores.
+
+FEITO PARA O CANTEIRO DE OBRA
+Esqueça anúncios em tela cheia e assinaturas forçadas. O SlabYard entrega cálculos instantâneos e confiáveis sem internet.
+
+DESTAQUES:
+- Tomada de Medidas de Lajes e Fundações: Calcule metros cúbicos instantaneamente para lajes monolíticas com engrossamento, vigas baldrame e pilares cilíndricos.
+- Calculadora de Malha de Aço: Estime vergalhões com comprimentos de sobreposição ASTM, arame recozido e espaçadores.
+- Divisão de Caminhões e Sacos: Conversão exata para sacos de argamassa ou divisões de betoneiras.
+- Widget na Tela Inicial e Cronômetro de Lançamento: Monitore volumes ativos e o tempo de cura do concreto.
+- Recursos Pro: Orçamentos em PDF com sua marca e IA multimodal para croquis.

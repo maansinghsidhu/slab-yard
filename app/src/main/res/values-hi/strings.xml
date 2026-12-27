@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabYard</string>
+    <string name="widget_name">SlabYard सक्रिय पोर</string>
+    <string name="widget_description">सक्रिय क्यूबिक यार्ड, ट्रक स्प्लिट दिखाता है और पोर टाइमर शुरू करता है।</string>
+    <string name="notification_channel_pour_timer">पोर शेड्यूल टाइमर</string>
+    <string name="notification_channel_pour_timer_desc">रेडी-मिक्स ट्रक के आने और कंक्रीट सेटिंग समय को ट्रैक करता है।</string>
+    <string name="shortcut_slab_short">नया स्लैब</string>
+    <string name="shortcut_slab_long">मोनोलिथिक स्लैब की गणना करें</string>
+    <string name="shortcut_pier_short">सोनोट्यूब</string>
+    <string name="shortcut_pier_long">सोनोट्यूब पियर की गणना करें</string>
+    <string name="shortcut_ledger_short">बिड लेजर</string>
+    <string name="shortcut_ledger_long">कंक्रीट बिड लेजर खोलें</string>
+    <string name="tab_takeoff">टेकऑफ</string>
+    <string name="tab_ledger">लेजर</string>
+    <string name="tab_mix_ai">मिक्स और AI</string>
+    <string name="tab_sync_pro">सिंक और प्रो</string>
+    <string name="action_save_pour">पोर सहेजें</string>
+    <string name="action_share_dispatch">डिस्पैच</string>
+    <string name="action_pour_timer">पोर टाइमर</string>
+</resources>

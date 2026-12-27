@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabYard</string>
+    <string name="widget_name">SlabYard Active Pour</string>
+    <string name="widget_description">Shows active job cubic yards, truck splits, and launches Pour Timer.</string>
+    <string name="notification_channel_pour_timer">Pour Schedule Timer</string>
+    <string name="notification_channel_pour_timer_desc">Tracks ready-mix truck arrivals and concrete set-time windows.</string>
+    <string name="shortcut_slab_short">New Slab</string>
+    <string name="shortcut_slab_long">Calculate Monolithic Slab</string>
+    <string name="shortcut_pier_short">Sonotube</string>
+    <string name="shortcut_pier_long">Calculate Sonotube Piers</string>
+    <string name="shortcut_ledger_short">Bid Ledger</string>
+    <string name="shortcut_ledger_long">Open Concrete Bid Ledger</string>
+    <string name="tab_takeoff">Takeoff</string>
+    <string name="tab_ledger">Bid Ledger</string>
+    <string name="tab_mix_ai">Mix &amp; AI</string>
+    <string name="tab_sync_pro">Sync &amp; Pro</string>
+    <string name="action_save_pour">Save Pour</string>
+    <string name="action_share_dispatch">Dispatch</string>
+    <string name="action_pour_timer">Pour Timer</string>
+</resources>

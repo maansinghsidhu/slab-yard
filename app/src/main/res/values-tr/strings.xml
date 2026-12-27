@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabYard</string>
+    <string name="widget_name">SlabYard Aktif Döküm</string>
+    <string name="widget_description">Aktif metreküp, kamyon dağılımını gösterir ve döküm zamanlayıcısını başlatır.</string>
+    <string name="notification_channel_pour_timer">Döküm Zamanlayıcısı</string>
+    <string name="notification_channel_pour_timer_desc">Hazır beton kamyonlarının varışını ve priz alma sürelerini takip eder.</string>
+    <string name="shortcut_slab_short">Yeni Döşeme</string>
+    <string name="shortcut_slab_long">Monolitik Döşeme Hesapla</string>
+    <string name="shortcut_pier_short">Sonotube</string>
+    <string name="shortcut_pier_long">Sonotube Kolon Hesapla</string>
+    <string name="shortcut_ledger_short">Teklif Defteri</string>
+    <string name="shortcut_ledger_long">Beton Teklif Defterini Aç</string>
+    <string name="tab_takeoff">Metraj</string>
+    <string name="tab_ledger">Defter</string>
+    <string name="tab_mix_ai">Karışım &amp; YZ</string>
+    <string name="tab_sync_pro">Senk &amp; Pro</string>
+    <string name="action_save_pour">Dökümü Kaydet</string>
+    <string name="action_share_dispatch">Sevk Et</string>
+    <string name="action_pour_timer">Döküm Zamanlayıcısı</string>
+</resources>

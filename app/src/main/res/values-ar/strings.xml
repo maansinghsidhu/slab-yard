@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabYard</string>
+    <string name="widget_name">SlabYard الصب النشط</string>
+    <string name="widget_description">يعرض الأمتار المكعبة النشطة وتوزيع الشاحنات ويشغل مؤقت الصب.</string>
+    <string name="notification_channel_pour_timer">مؤقت جدول الصب</string>
+    <string name="notification_channel_pour_timer_desc">يتتبع وصول شاحنات الخرسانة الجاهزة وأوقات التصلب.</string>
+    <string name="shortcut_slab_short">بلاطة جديدة</string>
+    <string name="shortcut_slab_long">حساب بلاطة خرسانية متصلة</string>
+    <string name="shortcut_pier_short">أنبوب صب</string>
+    <string name="shortcut_pier_long">حساب أعمدة الأساسات الدائرية</string>
+    <string name="shortcut_ledger_short">سجل العطاءات</string>
+    <string name="shortcut_ledger_long">فتح سجل عطاءات الخرسانة</string>
+    <string name="tab_takeoff">الحصر</string>
+    <string name="tab_ledger">السجل</string>
+    <string name="tab_mix_ai">المزيج والذكاء</string>
+    <string name="tab_sync_pro">المزامنة والاحترافية</string>
+    <string name="action_save_pour">حفظ الصب</string>
+    <string name="action_share_dispatch">إرسال</string>
+    <string name="action_pour_timer">مؤقت الصب</string>
+</resources>

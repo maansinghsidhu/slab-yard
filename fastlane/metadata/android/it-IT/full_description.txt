@@ -1,0 +1,11 @@
+SlabYard è lo strumento definitivo senza pubblicità e 100% offline per calcolare metri cubi di calcestruzzo, armature in ferro e preventivi di getto per imprese edili e artigiani.
+
+PENSATO PER IL CANTIERE
+Basta pubblicità invadenti e abbonamenti forzati. SlabYard offre calcoli istantanei e affidabilità totale anche senza connessione internet.
+
+CARATTERISTIChe PRINCIPALI:
+- Platee e Fondazioni: Calcola metri cubi per platee monolitiche, fondazioni continue e pilastri cilindrici con margini di spreco regolabili.
+- Calcolo Armature: Stima ferri d'armatura, lunghezze di sovrapposizione e distanziatori.
+- Divisione Betoniere e Sacchi: Conversione esatta in sacchi premiscelati o carichi per betoniere.
+- Widget Home e Timer di Getto: Monitora i volumi attivi direttamente dalla schermata iniziale.
+- Funzioni Pro: Preventivi PDF personalizzati e scansione schizzi con intelligenza artificiale.

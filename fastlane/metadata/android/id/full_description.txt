@@ -1,0 +1,11 @@
+SlabYard adalah aplikasi estimasi yard kubik beton, grid baja tulangan (rebar), dan penawaran pengecoran tanpa iklan dan 100% offline yang dirancang khusus untuk kontraktor.
+
+DIBUAT UNTUK LAPANGAN
+Lupakan iklan pop-up di bawah terik matahari dan langganan bulanan yang mahal. SlabYard memberikan perhitungan instan dan andal tanpa memerlukan koneksi internet.
+
+FITUR UTAMA:
+- Takeoff Plat & Pondasi: Hitung yard kubik secara instan untuk plat monolitik, pondasi menerus, dan pilar Sonotube.
+- Kalkulator Grid Tulangan: Perkirakan kebutuhan baja tulangan, panjang sambungan lewati ASTM, dan kawat pengikat.
+- Konversi Truk & Kantong: Ubah ke jumlah kantong pre-mix atau pembagian truk ready-mix secara presisi.
+- Widget Beranda & Timer Pengecoran: Pantau pekerjaan aktif langsung dari layar utama.
+- Fitur Pro: Ekspor penawaran PDF bermerek profesional dan pemindaian sketsa AI.

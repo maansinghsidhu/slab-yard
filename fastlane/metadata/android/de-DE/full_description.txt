@@ -1,0 +1,11 @@
+SlabYard ist der ultimative, werbefreie und 100% offline fähige Rechner für Betonvolumen, Bewehrungsmatten und Gießangebote für Bauunternehmer und Handwerker.
+
+FÜR DIE BAUSTELLE GEMACHT
+Schluss mit Vollbild-Werbung und überteuerten Abos. SlabYard liefert blitzschnelle Berechnungen für Bodenplatten, Fundamente und Säulen ohne Internetverbindung.
+
+HAUPTMERKMALE:
+- Bodenplatten & Fundamente: Kubikmeterberechnung für monolithische Platten, Streifenfundamente und Betonpfeiler mit einstellbarem Verschnitt.
+- Bewehrungsrechner: Genaue Bestimmung von Bewehrungsstäben, Überlappungen und Abstandslehrern.
+- Sack- & LKW-Aufteilung: Exakte Umrechnung in Fertigbetonsäcke oder Fahrmischer-Ladungen.
+- Startbildschirm-Widget & Gieß-Timer: Aktuelle Kubikmeter und Ankunftszeiten im Blick behalten.
+- Pro-Funktionen: Kundengerechte PDF-Angebote und KI-gestützte Skizzenerkennung.

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlabYard</string>
+    <string name="widget_name">SlabYard Concreto Ativo</string>
+    <string name="widget_description">Mostra jardas cúbicas ativas, divisão de caminhões e inicia o cronômetro de lançamento.</string>
+    <string name="notification_channel_pour_timer">Cronômetro de Lançamento</string>
+    <string name="notification_channel_pour_timer_desc">Rastreia a chegada de betoneiras e janelas de cura do concreto.</string>
+    <string name="shortcut_slab_short">Nova Laje</string>
+    <string name="shortcut_slab_long">Calcular Laje Monolítica</string>
+    <string name="shortcut_pier_short">Sonotubo</string>
+    <string name="shortcut_pier_long">Calcular Pilares Sonotubo</string>
+    <string name="shortcut_ledger_short">Registro de Propostas</string>
+    <string name="shortcut_ledger_long">Abrir Registro de Propostas de Concreto</string>
+    <string name="tab_takeoff">Orçamento</string>
+    <string name="tab_ledger">Registro</string>
+    <string name="tab_mix_ai">Traço e IA</string>
+    <string name="tab_sync_pro">Sync e Pró</string>
+    <string name="action_save_pour">Salvar Lançamento</string>
+    <string name="action_share_dispatch">Despachar</string>
+    <string name="action_pour_timer">Cronômetro</string>
+</resources>
