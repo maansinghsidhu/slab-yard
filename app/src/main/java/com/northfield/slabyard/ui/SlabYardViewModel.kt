@@ -99,18 +99,20 @@ private data class EphemeralUiSnapshot(
     val debugProOverride: Boolean?,
 )
 
-class SlabYardViewModel(
-    application: Application,
-    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
-    private val preferencesStore: SlabYardPreferencesDataStore = SlabYardPreferencesDataStore(application),
-    private val repository: SlabYardRepository = SlabYardRepository(application),
+class SlabYardViewModel
+    @JvmOverloads
+    constructor(
+        application: Application,
+        private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    ) : AndroidViewModel(application) {
+    private val preferencesStore = SlabYardPreferencesDataStore(application)
+    private val repository = SlabYardRepository(application)
     private val entitlementRepository: EntitlementRepository =
-        PlayBillingEntitlementRepository(application, preferencesStore),
-    private val aiTakeoffRepository: AiTakeoffRepository = FirebaseAiTakeoffRepository(application),
+        PlayBillingEntitlementRepository(application, preferencesStore)
+    private val aiTakeoffRepository: AiTakeoffRepository = FirebaseAiTakeoffRepository(application)
     private val cloudSyncRepository: CloudSyncRepository =
-        FirebaseCloudSyncRepository(application, repository),
-    private val pdfBidGenerator: PdfBidGenerator = PdfBidGenerator(application),
-) : AndroidViewModel(application) {
+        FirebaseCloudSyncRepository(application, repository)
+    private val pdfBidGenerator = PdfBidGenerator(application)
     private val selectedTabFlow =
         MutableStateFlow(
             savedStateHandle.get<String>(KEY_SELECTED_TAB)?.let { name ->
