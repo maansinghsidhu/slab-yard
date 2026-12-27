@@ -3,6 +3,7 @@ package com.northfield.slabyard.domain.engine
 import com.northfield.slabyard.domain.model.PourCalculationResult
 import com.northfield.slabyard.domain.model.PourShape
 import com.northfield.slabyard.domain.model.PremixBagSize
+import com.northfield.slabyard.domain.model.RebarBarSize
 import com.northfield.slabyard.domain.model.RebarTakeoffResult
 import com.northfield.slabyard.domain.model.SlabElementInput
 import com.northfield.slabyard.domain.model.TruckLoadSplit
@@ -175,7 +176,7 @@ object ConcreteMathEngine {
                     chairCount = count * 2,
                 )
             }
-            else -> computeSlabGridRebar(input, spacingFt, lapFt, lapIn)
+            else -> computeSlabGridRebar(input, spacingFt, lapFt)
         }
     }
 
@@ -183,7 +184,6 @@ object ConcreteMathEngine {
         input: SlabElementInput,
         spacingFt: Double,
         lapFt: Double,
-        lapIn: Int,
     ): RebarTakeoffResult {
         val effL = max(0.0, input.lengthFt - SLAB_EDGE_CLEARANCE_FT)
         val effW = max(0.0, input.widthFt - SLAB_EDGE_CLEARANCE_FT)
