@@ -67,4 +67,6 @@ val DarkOnError = Color(0xFF1F0606)
 // Semantic graphic tokens for Canvas & Ledger highlights
 val SafetyOrangeAccent = Color(0xFFD95D24)
 val BlueprintCobaltAccent = Color(0xFF2F6FED)
-val ShortLoadAmber = Color(0xFFD97706)
+val DarkBlueprintCobaltAccent = Color(0xFF7CA8FF)
+val ShortLoadAmberLight = Color(0xFF9A4D00)
+val ShortLoadAmberDark = Color(0xFFF59E0B)

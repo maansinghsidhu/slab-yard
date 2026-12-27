@@ -1,6 +1,7 @@
 package com.northfield.slabyard.ui.components
 
 import androidx.compose.foundation.border
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -29,7 +30,8 @@ import androidx.compose.ui.unit.dp
 import com.northfield.slabyard.domain.engine.FeetInchParser
 import com.northfield.slabyard.domain.model.PourCalculationResult
 import com.northfield.slabyard.domain.model.SlabElementInput
-import com.northfield.slabyard.ui.theme.ShortLoadAmber
+import com.northfield.slabyard.ui.theme.ShortLoadAmberDark
+import com.northfield.slabyard.ui.theme.ShortLoadAmberLight
 import com.northfield.slabyard.ui.theme.TabularMetricLarge
 import com.northfield.slabyard.ui.theme.TabularMetricMedium
 
@@ -117,13 +119,14 @@ private fun DispatchBannerHeader(
 @Composable
 private fun TruckAndBagChipsRow(result: PourCalculationResult) {
     val colors = MaterialTheme.colorScheme
+    val shortLoadBorder = if (isSystemInDarkTheme()) ShortLoadAmberDark else ShortLoadAmberLight
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         result.truckSplits.forEach { split ->
-            val borderColor = if (split.isShortLoad) ShortLoadAmber else colors.outlineVariant
+            val borderColor = if (split.isShortLoad) shortLoadBorder else colors.outlineVariant
             Surface(
                 color = colors.surfaceContainerHigh,
                 shape = MaterialTheme.shapes.extraSmall,

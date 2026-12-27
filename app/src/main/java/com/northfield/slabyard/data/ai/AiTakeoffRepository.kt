@@ -126,20 +126,37 @@ class FirebaseAiTakeoffRepository(
 
     private fun decodeScaledBitmap(uri: Uri): Bitmap? =
         runCatching {
+            val maxSide = 1280
+            val bounds =
+                BitmapFactory.Options().apply {
+                    inJustDecodeBounds = true
+                }
             context.contentResolver.openInputStream(uri)?.use { stream ->
-                val raw = BitmapFactory.decodeStream(stream) ?: return null
-                val maxSide = 1280
-                if (raw.width <= maxSide && raw.height <= maxSide) {
-                    raw
-                } else {
-                    val scale = maxSide.toFloat() / maxOf(raw.width, raw.height).toFloat()
+                BitmapFactory.decodeStream(stream, null, bounds)
+            }
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+            var sampleSize = 1
+            while (bounds.outWidth / sampleSize > maxSide * 2 || bounds.outHeight / sampleSize > maxSide * 2) {
+                sampleSize *= 2
+            }
+            val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+            val raw =
+                context.contentResolver.openInputStream(uri)?.use { stream ->
+                    BitmapFactory.decodeStream(stream, null, decodeOpts)
+                } ?: return null
+            if (raw.width <= maxSide && raw.height <= maxSide) {
+                raw
+            } else {
+                val scale = maxSide.toFloat() / maxOf(raw.width, raw.height).toFloat()
+                val scaled =
                     Bitmap.createScaledBitmap(
                         raw,
                         (raw.width * scale).toInt().coerceAtLeast(1),
                         (raw.height * scale).toInt().coerceAtLeast(1),
                         true,
                     )
-                }
+                if (scaled !== raw) raw.recycle()
+                scaled
             }
         }.getOrNull()
 

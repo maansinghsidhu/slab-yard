@@ -15,6 +15,8 @@ import androidx.core.content.ContextCompat
 import com.northfield.slabyard.MainActivity
 import com.northfield.slabyard.R
 import com.northfield.slabyard.data.local.SlabYardPreferencesDataStore
+import com.northfield.slabyard.domain.engine.ConcreteMathEngine
+import com.northfield.slabyard.domain.engine.FeetInchParser
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -135,6 +137,9 @@ class PourTimerActionReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val prefs = store.getSnapshot()
+                val calc = ConcreteMathEngine.calculate(prefs.activeClipboardInput)
+                val orderYd3 = FeetInchParser.formatDecimal(calc.orderCubicYards)
+                val totalTrucks = calc.truckSplits.size.coerceAtLeast(1)
                 when (action) {
                     PourTimerNotificationHelper.ACTION_ADD_15M -> {
                         val base = maxOf(System.currentTimeMillis(), prefs.pourTimerEndEpochMs)
@@ -144,22 +149,22 @@ class PourTimerActionReceiver : BroadcastReceiver() {
                         PourTimerNotificationHelper.showPourTimerNotification(
                             context = context,
                             jobName = prefs.activeClipboardInput.name,
-                            orderYd3 = "%.2f".format(java.util.Locale.US, 0.0),
-                            truckIndex = prefs.pourTimerTruckIndex,
-                            totalTrucks = 1,
+                            orderYd3 = orderYd3,
+                            truckIndex = prefs.pourTimerTruckIndex.coerceIn(1, totalTrucks),
+                            totalTrucks = totalTrucks,
                             minutesLeft = mins,
                         )
                     }
                     PourTimerNotificationHelper.ACTION_NEXT_TRUCK -> {
                         val nextEnd = System.currentTimeMillis() + 45 * 60_000L
-                        val nextTruck = prefs.pourTimerTruckIndex + 1
+                        val nextTruck = (prefs.pourTimerTruckIndex + 1).coerceAtMost(totalTrucks)
                         store.savePourTimer(nextEnd, nextTruck)
                         PourTimerNotificationHelper.showPourTimerNotification(
                             context = context,
                             jobName = prefs.activeClipboardInput.name,
-                            orderYd3 = "Active",
+                            orderYd3 = orderYd3,
                             truckIndex = nextTruck,
-                            totalTrucks = nextTruck,
+                            totalTrucks = totalTrucks,
                             minutesLeft = 45,
                         )
                     }

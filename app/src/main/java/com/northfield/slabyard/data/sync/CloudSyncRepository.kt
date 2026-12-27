@@ -226,36 +226,50 @@ class FirebaseCloudSyncRepository(
                 return@withContext Result.failure(IllegalStateException("Sign in first to restore cloud backup."))
             }
             _state.update { it.copy(isBusy = true, statusMessage = null) }
-            val result =
-                runCatching {
-                    val snap =
-                        db.collection("users").document(uid)
-                            .collection("backups").document("latest")
-                            .get().await()
-                    val payloadJson =
-                        snap.getString("payloadJson")
-                            ?: error("No cloud backup snapshot found for this account.")
-                    PourExportCodec.decodeBackupJson(payloadJson).getOrThrow()
+            try {
+                val result =
+                    runCatching {
+                        val snap =
+                            db.collection("users").document(uid)
+                                .collection("backups").document("latest")
+                                .get().await()
+                        val payloadJson =
+                            snap.getString("payloadJson")
+                                ?: error("No cloud backup snapshot found for this account.")
+                        PourExportCodec.decodeBackupJson(payloadJson).getOrThrow()
+                    }
+                result.onSuccess { envelope ->
+                    val projectIds = envelope.projects.map { it.id }.toMutableSet()
+                    envelope.projects.forEach { repository.upsertProject(it) }
+                    envelope.entries.forEach { entry ->
+                        if (projectIds.add(entry.projectId)) {
+                            repository.upsertProject(
+                                com.northfield.slabyard.domain.model.PourProject(
+                                    id = entry.projectId,
+                                    name = "Restored Job",
+                                    updatedAtEpochMs = entry.updatedAtEpochMs,
+                                ),
+                            )
+                        }
+                        repository.saveLedgerEntry(entry.projectId, entry.input, entry.result, entry.id)
+                    }
+                    envelope.presets.forEach { repository.upsertSupplierPreset(it) }
+                    _state.update {
+                        it.copy(
+                            isBusy = false,
+                            statusMessage =
+                                "Restored ${envelope.projects.size} projects and " +
+                                    "${envelope.entries.size} pours.",
+                        )
+                    }
+                }.onFailure { err ->
+                    _state.update {
+                        it.copy(isBusy = false, statusMessage = err.localizedMessage ?: "Restore failed.")
+                    }
                 }
-            result.onSuccess { envelope ->
-                envelope.projects.forEach { repository.upsertProject(it) }
-                envelope.entries.forEach {
-                    repository.saveLedgerEntry(it.projectId, it.input, it.result, it.id)
-                }
-                envelope.presets.forEach { repository.upsertSupplierPreset(it) }
-                _state.update {
-                    it.copy(
-                        isBusy = false,
-                        statusMessage =
-                            "Restored ${envelope.projects.size} projects and " +
-                                "${envelope.entries.size} pours.",
-                    )
-                }
-            }.onFailure { err ->
-                _state.update {
-                    it.copy(isBusy = false, statusMessage = err.localizedMessage ?: "Restore failed.")
-                }
+                result
+            } finally {
+                _state.update { it.copy(isBusy = false) }
             }
-            result
         }
 }

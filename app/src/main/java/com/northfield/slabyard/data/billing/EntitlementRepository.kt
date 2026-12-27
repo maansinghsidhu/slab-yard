@@ -18,12 +18,15 @@ import com.northfield.slabyard.domain.model.ProPlanTier
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlin.coroutines.resume
 
 data class BillingProductInfo(
@@ -65,6 +68,8 @@ interface EntitlementRepository {
     suspend fun setDebugPreviewPro(enabled: Boolean)
 
     fun clearStatusMessage()
+
+    fun close()
 }
 
 class PlayBillingEntitlementRepository(
@@ -73,6 +78,7 @@ class PlayBillingEntitlementRepository(
 ) : EntitlementRepository {
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val connectMutex = Mutex()
     private val _state = MutableStateFlow(EntitlementState())
     override val state: StateFlow<EntitlementState> = _state.asStateFlow()
 
@@ -246,24 +252,30 @@ class PlayBillingEntitlementRepository(
         _state.update { it.copy(statusMessage = null) }
     }
 
-    private suspend fun ensureConnected(): Boolean {
-        if (billingClient.isReady) return true
-        return suspendCancellableCoroutine { cont ->
-            billingClient.startConnection(
-                object : BillingClientStateListener {
-                    override fun onBillingSetupFinished(billingResult: BillingResult) {
-                        if (cont.isActive) {
-                            cont.resume(billingResult.responseCode == BillingClient.BillingResponseCode.OK)
-                        }
-                    }
-
-                    override fun onBillingServiceDisconnected() {
-                        if (cont.isActive) cont.resume(false)
-                    }
-                },
-            )
-        }
+    override fun close() {
+        scope.cancel()
+        runCatching { billingClient.endConnection() }
     }
+
+    private suspend fun ensureConnected(): Boolean =
+        connectMutex.withLock {
+            if (billingClient.isReady) return true
+            return suspendCancellableCoroutine { cont ->
+                billingClient.startConnection(
+                    object : BillingClientStateListener {
+                        override fun onBillingSetupFinished(billingResult: BillingResult) {
+                            if (cont.isActive) {
+                                cont.resume(billingResult.responseCode == BillingClient.BillingResponseCode.OK)
+                            }
+                        }
+
+                        override fun onBillingServiceDisconnected() {
+                            if (cont.isActive) cont.resume(false)
+                        }
+                    },
+                )
+            }
+        }
 
     private suspend fun queryCatalog() {
         val subsParams =

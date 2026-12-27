@@ -1,0 +1,47 @@
+appId: com.northfield.slabyard
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "dispatch_banner"
+
+# Switch to Sonotube Pier shape
+- scrollUntilVisible:
+    element:
+      id: "shape_SONOTUBE_PIER"
+    direction: DOWN
+- tapOn:
+    id: "shape_SONOTUBE_PIER"
+- scrollUntilVisible:
+    element:
+      id: "sonotube_bell_toggle"
+    direction: DOWN
+- tapOn:
+    id: "pier_count_inc"
+- tapOn:
+    id: "sonotube_bell_toggle"
+- takeScreenshot: "02-sonotube-pier-controls"
+
+# Verify canvas updated to Sonotube section & save to Bid Ledger
+- scrollUntilVisible:
+    element:
+      id: "monolithic_rebar_canvas"
+    direction: UP
+- assertVisible:
+    id: "monolithic_rebar_canvas"
+- tapOn:
+    id: "canvas_inc_primary"
+- scrollUntilVisible:
+    element:
+      id: "save_to_ledger_button"
+    direction: UP
+- tapOn:
+    id: "save_to_ledger_button"
+
+# Verify saved Sonotube entry appears in Bid Ledger
+- tapOn:
+    id: "nav_ledger"
+- assertVisible:
+    id: "bid_ledger_screen"
+- assertVisible: "Sonotube Pier Footings"
+- takeScreenshot: "02-sonotube-bid-ledger"
