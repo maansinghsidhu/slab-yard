@@ -300,7 +300,11 @@ private fun AppearanceAndPrivacyCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Material You Dynamic Color", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    text = "Material You Dynamic Color",
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
+                )
                 Switch(checked = state.preferences.useDynamicColor, onCheckedChange = onSetDynamicColor)
             }
             OutlinedButton(

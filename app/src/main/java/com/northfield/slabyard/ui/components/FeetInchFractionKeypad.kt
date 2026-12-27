@@ -3,11 +3,14 @@ package com.northfield.slabyard.ui.components
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -61,6 +64,7 @@ fun FeetInchFractionKeypadSheet(
             modifier =
                 Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .navigationBarsPadding()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
                     .semantics { testTagsAsResourceId = true }
@@ -142,9 +146,10 @@ private fun KeypadGrid(onKeyPress: (String) -> Unit) {
             keys.forEach { key ->
                 FilledTonalButton(
                     onClick = { onKeyPress(key) },
+                    contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp),
                     modifier = Modifier.weight(1f).heightIn(min = 52.dp).testTag("keypad_key_$key"),
                 ) {
-                    Text(text = key, style = MaterialTheme.typography.titleMedium)
+                    Text(text = key, style = MaterialTheme.typography.titleMedium, maxLines = 1)
                 }
             }
         }
@@ -153,9 +158,10 @@ private fun KeypadGrid(onKeyPress: (String) -> Unit) {
         listOf("1/4", "1/2", "3/4", "CLR").forEach { token ->
             OutlinedButton(
                 onClick = { onKeyPress(token) },
+                contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp),
                 modifier = Modifier.weight(1f).heightIn(min = 48.dp),
             ) {
-                Text(text = token, style = MaterialTheme.typography.labelMedium)
+                Text(text = token, style = MaterialTheme.typography.labelMedium, maxLines = 1)
             }
         }
     }

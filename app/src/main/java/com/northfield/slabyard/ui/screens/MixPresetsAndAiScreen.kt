@@ -239,7 +239,7 @@ private fun AddPresetCard(
                 OutlinedTextField(
                     value = psiText,
                     onValueChange = { psiText = it },
-                    label = { Text("PSI") },
+                    label = { Text("PSI", maxLines = 1) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
                     modifier = Modifier.weight(1f),
@@ -247,20 +247,20 @@ private fun AddPresetCard(
                 OutlinedTextField(
                     value = priceText,
                     onValueChange = { priceText = it },
-                    label = { Text("$/yd³") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-                OutlinedTextField(
-                    value = capText,
-                    onValueChange = { capText = it },
-                    label = { Text("Truck yd³") },
+                    label = { Text("$/yd³", maxLines = 1) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
             }
+            OutlinedTextField(
+                value = capText,
+                onValueChange = { capText = it },
+                label = { Text("Truck Capacity (yd³)") },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
             Button(
                 onClick = {
                     onAddPreset(

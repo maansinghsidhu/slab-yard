@@ -39,6 +39,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.slabyard.domain.model.AppTab
@@ -49,7 +50,9 @@ import com.northfield.slabyard.ui.screens.MixPresetsAndAiScreen
 import com.northfield.slabyard.ui.screens.SettingsAndSyncScreen
 import com.northfield.slabyard.ui.theme.SlabYardTheme
 import com.northfield.slabyard.widget.PourTimerNotificationHelper
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -165,7 +168,7 @@ private fun SlabYardBottomNav(
                 selected = selectedTab == tab,
                 onClick = { onSelectTab(tab) },
                 icon = { Icon(icon, contentDescription = tab.label) },
-                label = { Text(tab.label, maxLines = 1) },
+                label = { Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier.testTag("nav_${tab.name.lowercase()}"),
             )
         }
@@ -216,9 +219,14 @@ private fun SlabYardTabContent(
                 onDeleteEntry = viewModel::deleteLedgerEntry,
                 onExportCsv = {
                     val csv = viewModel.exportLedgerCsv()
-                    val dir = File(context.cacheDir, "exports").apply { mkdirs() }
-                    val file = File(dir, "slabyard-ledger.csv").apply { writeText(csv) }
-                    shareGeneratedFile(context, file, "text/csv", "Share Ledger CSV")
+                    coroutineScope.launch {
+                        val file =
+                            withContext(Dispatchers.IO) {
+                                val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+                                File(dir, "slabyard-ledger.csv").apply { writeText(csv) }
+                            }
+                        shareGeneratedFile(context, file, "text/csv", "Share Ledger CSV")
+                    }
                 },
                 onExportBackupJson = {
                     coroutineScope.launch {

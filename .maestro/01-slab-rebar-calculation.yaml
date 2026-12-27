@@ -1,0 +1,49 @@
+appId: com.northfield.slabyard
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "dispatch_banner"
+- assertVisible:
+    id: "monolithic_rebar_canvas"
+- assertVisible:
+    id: "order_yards_value"
+- takeScreenshot: "01-takeoff-cold-start"
+
+# Adjust slab thickness & rebar spacing via interactive canvas steppers
+- tapOn:
+    id: "canvas_inc_primary"
+- tapOn:
+    id: "canvas_cycle_rebar_oc"
+- assertVisible:
+    id: "rebar_summary_line"
+
+# Open gloved feet-inch-fraction keypad and update slab length to 28' 6"
+- scrollUntilVisible:
+    element:
+      id: "dim_length_tile"
+    direction: DOWN
+- tapOn:
+    id: "dim_length_tile"
+- assertVisible:
+    id: "feet_inch_keypad_sheet"
+- tapOn: "CLR"
+- tapOn:
+    id: "keypad_key_2"
+- tapOn:
+    id: "keypad_key_8"
+- tapOn:
+    id: "keypad_key_'"
+- tapOn:
+    id: "keypad_key_6"
+- tapOn:
+    id: "keypad_apply_button"
+
+# Scroll back up and save updated pour to Bid Ledger
+- scrollUntilVisible:
+    element:
+      id: "save_to_ledger_button"
+    direction: UP
+- tapOn:
+    id: "save_to_ledger_button"
+- takeScreenshot: "01-slab-rebar-updated"

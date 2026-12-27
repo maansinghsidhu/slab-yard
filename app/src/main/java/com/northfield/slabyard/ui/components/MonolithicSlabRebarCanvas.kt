@@ -46,7 +46,6 @@ import com.northfield.slabyard.domain.model.PourCalculationResult
 import com.northfield.slabyard.domain.model.PourShape
 import com.northfield.slabyard.domain.model.RebarSpacing
 import com.northfield.slabyard.domain.model.SlabElementInput
-import com.northfield.slabyard.ui.theme.BlueprintCobaltAccent
 import com.northfield.slabyard.ui.theme.JetBrainsMonoFamily
 import com.northfield.slabyard.ui.theme.SafetyOrangeAccent
 import kotlin.math.abs
@@ -115,6 +114,7 @@ fun MonolithicSlabRebarCanvas(
                     input = input,
                     concreteColor = colors.surfaceVariant,
                     strokeColor = colors.onSurface,
+                    rebarColor = colors.secondary,
                     labelColor = colors.onSurfaceVariant,
                     textMeasurer = textMeasurer,
                 )
@@ -151,7 +151,12 @@ private fun CanvasHeaderRow(shape: PourShape) {
                 PourShape.MONOLITHIC_SLAB -> "MONOLITHIC HAUNCH & REBAR SECTION"
                 else -> "${shape.shortTag} CROSS-SECTION & REBAR"
             }
-        Text(text = header, style = MaterialTheme.typography.labelLarge, color = colors.onSurface)
+        Text(
+            text = header,
+            style = MaterialTheme.typography.labelLarge,
+            color = colors.onSurface,
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
+        )
         Text(text = "DRAG TO ADJUST", style = MaterialTheme.typography.labelSmall, color = colors.primary)
     }
 }
@@ -299,16 +304,17 @@ private fun DrawScope.renderShapeSection(
     input: SlabElementInput,
     concreteColor: Color,
     strokeColor: Color,
+    rebarColor: Color,
     labelColor: Color,
     textMeasurer: TextMeasurer,
 ) {
     when (input.shape) {
         PourShape.SONOTUBE_PIER ->
-            drawSonotubeSection(input, concreteColor, strokeColor, labelColor, textMeasurer)
+            drawSonotubeSection(input, concreteColor, strokeColor, rebarColor, labelColor, textMeasurer)
         PourShape.STRIP_FOOTING ->
-            drawStripFootingSection(input, concreteColor, strokeColor, labelColor, textMeasurer)
+            drawStripFootingSection(input, concreteColor, strokeColor, rebarColor, labelColor, textMeasurer)
         else ->
-            drawSlabSection(input, concreteColor, strokeColor, labelColor, textMeasurer)
+            drawSlabSection(input, concreteColor, strokeColor, rebarColor, labelColor, textMeasurer)
     }
 }
 
@@ -352,12 +358,13 @@ private fun DrawScope.drawSlabSection(
     input: SlabElementInput,
     concreteColor: Color,
     strokeColor: Color,
+    rebarColor: Color,
     labelColor: Color,
     textMeasurer: TextMeasurer,
 ) {
     val left = size.width * 0.10f
     val right = size.width * 0.90f
-    val topY = size.height * 0.24f
+    val topY = size.height * 0.28f
     val slabPx = ((input.thicknessIn / 12.0).toFloat() * 68f).coerceIn(24f, 64f)
     val isMono = input.shape == PourShape.MONOLITHIC_SLAB
     val haunchW = if (isMono) ((input.haunchWidthIn / 24.0).toFloat() * 76f).coerceIn(36f, 88f) else 0f
@@ -402,6 +409,7 @@ private fun DrawScope.drawSlabSection(
     if (input.includeRebar) {
         drawSlabRebarOverlay(
             input = input,
+            rebarColor = rebarColor,
             bounds = SlabDrawBounds(left, right, topY, slabPx, haunchW, haunchD),
         )
     }
@@ -437,11 +445,12 @@ private data class SlabDrawBounds(
 
 private fun DrawScope.drawSlabRebarOverlay(
     input: SlabElementInput,
+    rebarColor: Color,
     bounds: SlabDrawBounds,
 ) {
     val barY = bounds.topY + bounds.slabPx * 0.5f
     drawLine(
-        color = BlueprintCobaltAccent,
+        color = rebarColor,
         start = Offset(bounds.left + 14f, barY),
         end = Offset(bounds.right - 14f, barY),
         strokeWidth = 3f,
@@ -456,19 +465,19 @@ private fun DrawScope.drawSlabRebarOverlay(
     val span = (bounds.right - 28f) - (bounds.left + 28f)
     for (i in 0 until dotCount) {
         val cx = bounds.left + 28f + (span * i / (dotCount - 1).coerceAtLeast(1))
-        drawCircle(color = BlueprintCobaltAccent, radius = 4.5f, center = Offset(cx, barY))
+        drawCircle(color = rebarColor, radius = 4.5f, center = Offset(cx, barY))
     }
     if (input.shape == PourShape.MONOLITHIC_SLAB) {
         val footY = bounds.topY + bounds.haunchD - 14f
-        drawCircle(color = BlueprintCobaltAccent, radius = 5.5f, center = Offset(bounds.left + 18f, footY))
+        drawCircle(color = rebarColor, radius = 5.5f, center = Offset(bounds.left + 18f, footY))
         drawCircle(
-            color = BlueprintCobaltAccent,
+            color = rebarColor,
             radius = 5.5f,
             center = Offset(bounds.left + bounds.haunchW - 14f, footY),
         )
-        drawCircle(color = BlueprintCobaltAccent, radius = 5.5f, center = Offset(bounds.right - 18f, footY))
+        drawCircle(color = rebarColor, radius = 5.5f, center = Offset(bounds.right - 18f, footY))
         drawCircle(
-            color = BlueprintCobaltAccent,
+            color = rebarColor,
             radius = 5.5f,
             center = Offset(bounds.right - bounds.haunchW + 14f, footY),
         )
@@ -479,13 +488,14 @@ private fun DrawScope.drawStripFootingSection(
     input: SlabElementInput,
     concreteColor: Color,
     strokeColor: Color,
+    rebarColor: Color,
     labelColor: Color,
     textMeasurer: TextMeasurer,
 ) {
     val wPx = ((input.haunchWidthIn / 30.0).toFloat() * size.width * 0.45f).coerceIn(72f, size.width * 0.52f)
-    val hPx = ((input.haunchDepthIn / 36.0).toFloat() * size.height * 0.58f).coerceIn(48f, size.height * 0.62f)
+    val hPx = ((input.haunchDepthIn / 36.0).toFloat() * size.height * 0.54f).coerceIn(48f, size.height * 0.58f)
     val left = (size.width - wPx) / 2f
-    val top = size.height * 0.24f
+    val top = size.height * 0.28f
 
     drawRect(color = concreteColor, topLeft = Offset(left, top), size = Size(wPx, hPx))
     drawRect(color = strokeColor, topLeft = Offset(left, top), size = Size(wPx, hPx), style = Stroke(width = 3f))
@@ -493,13 +503,13 @@ private fun DrawScope.drawStripFootingSection(
     if (input.includeRebar) {
         val barY = top + hPx - 16f
         drawLine(
-            color = BlueprintCobaltAccent,
+            color = rebarColor,
             start = Offset(left + 14f, barY),
             end = Offset(left + wPx - 14f, barY),
             strokeWidth = 3f,
         )
-        drawCircle(color = BlueprintCobaltAccent, radius = 6f, center = Offset(left + 20f, barY))
-        drawCircle(color = BlueprintCobaltAccent, radius = 6f, center = Offset(left + wPx - 20f, barY))
+        drawCircle(color = rebarColor, radius = 6f, center = Offset(left + 20f, barY))
+        drawCircle(color = rebarColor, radius = 6f, center = Offset(left + wPx - 20f, barY))
     }
 
     val fwStr = FeetInchParser.formatDecimal(input.haunchWidthIn, 0)
@@ -517,13 +527,14 @@ private fun DrawScope.drawSonotubeSection(
     input: SlabElementInput,
     concreteColor: Color,
     strokeColor: Color,
+    rebarColor: Color,
     labelColor: Color,
     textMeasurer: TextMeasurer,
 ) {
     val shaftW = ((input.pierDiameterIn / 36.0).toFloat() * size.width * 0.36f).coerceIn(44f, size.width * 0.42f)
-    val totalH = ((input.pierDepthIn / 96.0).toFloat() * size.height * 0.64f).coerceIn(68f, size.height * 0.66f)
+    val totalH = ((input.pierDepthIn / 96.0).toFloat() * size.height * 0.60f).coerceIn(64f, size.height * 0.62f)
     val cx = size.width / 2f
-    val top = size.height * 0.22f
+    val top = size.height * 0.28f
     val bottom = top + totalH
 
     val path =
@@ -549,13 +560,13 @@ private fun DrawScope.drawSonotubeSection(
     if (input.includeRebar) {
         val barOffset = shaftW * 0.28f
         drawLine(
-            color = BlueprintCobaltAccent,
+            color = rebarColor,
             start = Offset(cx - barOffset, top + 10f),
             end = Offset(cx - barOffset, bottom - 10f),
             strokeWidth = 3f,
         )
         drawLine(
-            color = BlueprintCobaltAccent,
+            color = rebarColor,
             start = Offset(cx + barOffset, top + 10f),
             end = Offset(cx + barOffset, bottom - 10f),
             strokeWidth = 3f,

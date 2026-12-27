@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.DeleteOutline
@@ -33,7 +35,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,9 +61,10 @@ fun BidLedgerScreen(
     onGenerateProPdfBid: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var showNewProjectDialog by remember { mutableStateOf(false) }
-    var pendingDeleteEntry by remember { mutableStateOf<PourLedgerEntry?>(null) }
+    var showNewProjectDialog by rememberSaveable { mutableStateOf(false) }
+    var pendingDeleteEntryId by rememberSaveable { mutableStateOf<String?>(null) }
     val projectEntries = state.projectLedgerEntries
+    val pendingDeleteEntry = projectEntries.firstOrNull { it.id == pendingDeleteEntryId }
     val colors = MaterialTheme.colorScheme
 
     LazyColumn(
@@ -103,7 +106,7 @@ fun BidLedgerScreen(
                 LedgerEntryCard(
                     entry = entry,
                     onLoadEntry = { onLoadEntry(entry) },
-                    onRequestDelete = { pendingDeleteEntry = entry },
+                    onRequestDelete = { pendingDeleteEntryId = entry.id },
                 )
             }
         }
@@ -118,10 +121,10 @@ fun BidLedgerScreen(
     pendingDeleteEntry?.let { target ->
         DeleteEntryDialog(
             entry = target,
-            onDismiss = { pendingDeleteEntry = null },
+            onDismiss = { pendingDeleteEntryId = null },
             onConfirmDelete = {
                 onDeleteEntry(target.id)
-                pendingDeleteEntry = null
+                pendingDeleteEntryId = null
             },
         )
     }
@@ -282,15 +285,18 @@ private fun NewProjectDialog(
     onDismiss: () -> Unit,
     onCreate: (name: String, client: String, address: String) -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var client by remember { mutableStateOf("") }
-    var address by remember { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var client by rememberSaveable { mutableStateOf("") }
+    var address by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text("New Concrete Job Site") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },

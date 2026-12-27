@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.slabyard.data.ai.AiTakeoffRepository
 import com.northfield.slabyard.data.ai.FirebaseAiTakeoffRepository
@@ -100,6 +101,7 @@ private data class EphemeralUiSnapshot(
 
 class SlabYardViewModel(
     application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
     private val preferencesStore: SlabYardPreferencesDataStore = SlabYardPreferencesDataStore(application),
     private val repository: SlabYardRepository = SlabYardRepository(application),
     private val entitlementRepository: EntitlementRepository =
@@ -109,10 +111,16 @@ class SlabYardViewModel(
         FirebaseCloudSyncRepository(application, repository),
     private val pdfBidGenerator: PdfBidGenerator = PdfBidGenerator(application),
 ) : AndroidViewModel(application) {
-    private val selectedTabFlow = MutableStateFlow(AppTab.TAKEOFF)
+    private val selectedTabFlow =
+        MutableStateFlow(
+            savedStateHandle.get<String>(KEY_SELECTED_TAB)?.let { name ->
+                AppTab.entries.firstOrNull { it.name == name }
+            } ?: AppTab.TAKEOFF,
+        )
     private val aiDraftFlow = MutableStateFlow<AiTakeoffDraft?>(null)
     private val aiBusyFlow = MutableStateFlow(false)
-    private val paywallVisibleFlow = MutableStateFlow(false)
+    private val paywallVisibleFlow =
+        MutableStateFlow(savedStateHandle.get<Boolean>(KEY_PAYWALL_VISIBLE) ?: false)
     private val generatedPdfFlow = MutableStateFlow<File?>(null)
     private val snackbarFlow = MutableStateFlow<String?>(null)
     private val timerRemainingSecFlow = MutableStateFlow(0)
@@ -215,17 +223,36 @@ class SlabYardViewModel(
         }
     }
 
+    override fun onCleared() {
+        entitlementRepository.close()
+        super.onCleared()
+    }
+
     fun selectTab(tab: AppTab) {
+        savedStateHandle[KEY_SELECTED_TAB] = tab.name
         selectedTabFlow.value = tab
     }
 
     fun updateClipboard(transform: (SlabElementInput) -> SlabElementInput) {
-        val current = localClipboardFlow.value ?: uiState.value.preferences.activeClipboardInput
-        val updated = transform(current)
-        localClipboardFlow.value = updated
-        viewModelScope.launch {
-            preferencesStore.saveActiveClipboard(updated)
-            SlabYardGlanceWidget.refreshAll(getApplication())
+        val existing = localClipboardFlow.value
+        if (existing != null) {
+            val updated = transform(existing)
+            localClipboardFlow.value = updated
+            viewModelScope.launch {
+                preferencesStore.saveActiveClipboard(updated)
+                SlabYardGlanceWidget.refreshAll(getApplication())
+            }
+        } else {
+            val snapshot = uiState.value.preferences.activeClipboardInput
+            val immediate = transform(snapshot)
+            localClipboardFlow.value = immediate
+            viewModelScope.launch {
+                val persisted = preferencesStore.getSnapshot().activeClipboardInput
+                val updated = transform(persisted)
+                localClipboardFlow.value = updated
+                preferencesStore.saveActiveClipboard(updated)
+                SlabYardGlanceWidget.refreshAll(getApplication())
+            }
         }
     }
 
@@ -438,13 +465,27 @@ class SlabYardViewModel(
         viewModelScope.launch {
             PourExportCodec.decodeBackupJson(rawJson)
                 .onSuccess { envelope ->
-                    envelope.projects.forEach { repository.upsertProject(it) }
-                    envelope.entries.forEach {
-                        repository.saveLedgerEntry(it.projectId, it.input, it.result, it.id)
+                    runCatching {
+                        val projectIds = envelope.projects.map { it.id }.toMutableSet()
+                        envelope.projects.forEach { repository.upsertProject(it) }
+                        envelope.entries.forEach { entry ->
+                            if (projectIds.add(entry.projectId)) {
+                                repository.upsertProject(
+                                    PourProject(
+                                        id = entry.projectId,
+                                        name = "Imported Job",
+                                        updatedAtEpochMs = entry.updatedAtEpochMs,
+                                    ),
+                                )
+                            }
+                            repository.saveLedgerEntry(entry.projectId, entry.input, entry.result, entry.id)
+                        }
+                        envelope.presets.forEach { repository.upsertSupplierPreset(it) }
+                        snackbarFlow.value =
+                            "Imported ${envelope.projects.size} projects and ${envelope.entries.size} pours."
+                    }.onFailure { err ->
+                        snackbarFlow.value = err.localizedMessage ?: "Failed to import backup."
                     }
-                    envelope.presets.forEach { repository.upsertSupplierPreset(it) }
-                    snackbarFlow.value =
-                        "Imported ${envelope.projects.size} projects and ${envelope.entries.size} pours."
                 }
                 .onFailure { err ->
                     snackbarFlow.value = err.localizedMessage ?: "Invalid backup JSON."
@@ -499,10 +540,12 @@ class SlabYardViewModel(
     }
 
     fun openPaywall() {
+        savedStateHandle[KEY_PAYWALL_VISIBLE] = true
         paywallVisibleFlow.value = true
     }
 
     fun dismissPaywall() {
+        savedStateHandle[KEY_PAYWALL_VISIBLE] = false
         paywallVisibleFlow.value = false
     }
 
@@ -561,5 +604,10 @@ class SlabYardViewModel(
     fun clearSnackbar() {
         snackbarFlow.value = null
         entitlementRepository.clearStatusMessage()
+    }
+
+    companion object {
+        private const val KEY_SELECTED_TAB = "selected_tab"
+        private const val KEY_PAYWALL_VISIBLE = "paywall_visible"
     }
 }

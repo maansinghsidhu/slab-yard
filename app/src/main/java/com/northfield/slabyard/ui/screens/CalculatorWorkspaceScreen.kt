@@ -26,7 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -70,7 +70,7 @@ fun CalculatorWorkspaceScreen(
     onTogglePourTimer: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var activeKeypad by remember { mutableStateOf<KeypadTarget?>(null) }
+    var activeKeypad by rememberSaveable { mutableStateOf<KeypadTarget?>(null) }
 
     BoxWithConstraints(modifier = modifier.fillMaxSize().testTag("calculator_workspace")) {
         if (maxWidth >= 600.dp) {
@@ -350,6 +350,7 @@ private fun StripFootingDimensionFields(
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SonotubeDimensionFields(
     input: SlabElementInput,
@@ -366,10 +367,10 @@ private fun SonotubeDimensionFields(
         rightTag = "dim_pier_depth_tile",
         onRightClick = { onOpenKeypad(KeypadTarget.PIER_DEPTH) },
     )
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Pier Count: ${input.pierCount}", style = MaterialTheme.typography.titleSmall)
@@ -404,8 +405,16 @@ private fun WasteAndTruckControls(
     onUpdateInput: ((SlabElementInput) -> SlabElementInput) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("Slump & Subgrade Waste Factor", style = MaterialTheme.typography.titleSmall)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "Slump & Subgrade Waste Factor",
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
+            )
             Text(
                 text = "${FeetInchParser.formatDecimal(input.wastePercent, 0)}%",
                 style = TabularMetricMedium,
@@ -443,7 +452,11 @@ private fun RebarSelectionControls(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("Include Rebar Mat & ASTM Splices", style = MaterialTheme.typography.titleSmall)
+        Text(
+            text = "Include Rebar Mat & ASTM Splices",
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
+        )
         Switch(
             checked = input.includeRebar,
             onCheckedChange = { checked -> onUpdateInput { it.copy(includeRebar = checked) } },
@@ -558,11 +571,16 @@ private fun LedgerLine(
     label: String,
     value: String,
 ) {
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
         Text(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f),
         )
         Text(
             text = value,

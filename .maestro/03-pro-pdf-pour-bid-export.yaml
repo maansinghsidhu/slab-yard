@@ -1,0 +1,44 @@
+appId: com.northfield.slabyard
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "dispatch_banner"
+
+# Enable Offline Pro Preview in Sync & Pro tab
+- tapOn:
+    id: "nav_sync_pro"
+- assertVisible:
+    id: "settings_sync_screen"
+- tapOn:
+    id: "settings_pro_preview_switch"
+- assertVisible: "PRO ACTIVE"
+- takeScreenshot: "03-pro-active-settings"
+
+# Test Gemini 2.5 Flash / Offline Photo-to-Pour Ticket Parser preview in Mix & AI
+- tapOn:
+    id: "nav_mix_ai"
+- assertVisible:
+    id: "mix_ai_screen"
+- tapOn:
+    id: "ai_sample_takeoff_button"
+- assertVisible:
+    id: "apply_ai_draft_button"
+- takeScreenshot: "03-ai-ticket-parsed"
+- tapOn:
+    id: "apply_ai_draft_button"
+- assertVisible:
+    id: "dispatch_banner"
+
+# Export Pro Client PDF Bid from Bid Ledger
+- tapOn:
+    id: "nav_ledger"
+- assertVisible:
+    id: "bid_ledger_screen"
+- assertVisible:
+    id: "generate_pdf_bid_button"
+- takeScreenshot: "03-pro-bid-ledger-unlocked"
+- tapOn:
+    id: "generate_pdf_bid_button"
+- waitForAnimationToEnd
+- takeScreenshot: "03-pro-pdf-bid-share"
