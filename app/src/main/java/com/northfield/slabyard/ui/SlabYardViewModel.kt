@@ -95,6 +95,7 @@ private data class EphemeralUiSnapshot(
     val paywallVisible: Boolean,
     val pdfFile: File?,
     val snackbar: String?,
+    val debugProOverride: Boolean?,
 )
 
 class SlabYardViewModel(
@@ -116,6 +117,7 @@ class SlabYardViewModel(
     private val snackbarFlow = MutableStateFlow<String?>(null)
     private val timerRemainingSecFlow = MutableStateFlow(0)
     private val localClipboardFlow = MutableStateFlow<SlabElementInput?>(null)
+    private val debugProOverrideFlow = MutableStateFlow<Boolean?>(null)
 
     private val dataCoreFlow =
         combine(
@@ -145,13 +147,23 @@ class SlabYardViewModel(
             paywallVisibleFlow,
             generatedPdfFlow,
             snackbarFlow,
-        ) { timerSec, paywall, pdf, snackbar ->
-            EphemeralUiSnapshot(timerSec, paywall, pdf, snackbar)
+            debugProOverrideFlow,
+        ) { timerSec, paywall, pdf, snackbar, debugPro ->
+            EphemeralUiSnapshot(timerSec, paywall, pdf, snackbar, debugPro)
         }
 
     val uiState: StateFlow<SlabYardUiState> =
         combine(dataCoreFlow, serviceFlow, ephemeralFlow) { core, services, ui ->
             val activeInput = core.localClip ?: core.prefs.activeClipboardInput
+            val effectiveEntitlement =
+                if (ui.debugProOverride != null && !services.entitlement.hasPlayPurchase) {
+                    services.entitlement.copy(
+                        isDebugPreviewPro = ui.debugProOverride,
+                        activePlanLabel = if (ui.debugProOverride) "Pro Preview (Test)" else "Free Offline",
+                    )
+                } else {
+                    services.entitlement
+                }
             SlabYardUiState(
                 selectedTab = core.tab,
                 clipboardInput = activeInput,
@@ -161,7 +173,7 @@ class SlabYardViewModel(
                 ledgerEntries = core.entries,
                 supplierPresets = services.presets,
                 preferences = core.prefs,
-                entitlement = services.entitlement,
+                entitlement = effectiveEntitlement,
                 cloudSync = services.sync,
                 aiDraft = services.aiDraft,
                 isAiParsing = services.aiBusy,
@@ -510,6 +522,7 @@ class SlabYardViewModel(
     }
 
     fun setDebugPreviewPro(enabled: Boolean) {
+        debugProOverrideFlow.value = enabled
         viewModelScope.launch {
             entitlementRepository.setDebugPreviewPro(enabled)
         }
