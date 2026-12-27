@@ -77,6 +77,7 @@ class PlayBillingEntitlementRepository(
     override val state: StateFlow<EntitlementState> = _state.asStateFlow()
 
     private val cachedDetails = mutableMapOf<String, ProductDetails>()
+
     @Volatile
     private var localPreviewOverride: Boolean? = null
 
@@ -377,7 +378,7 @@ class PlayBillingEntitlementRepository(
                 }
             val msg =
                 when {
-                    hasPlayPro && notifyIfEmpty -> "Restored ${label} entitlement."
+                    hasPlayPro && notifyIfEmpty -> "Restored $label entitlement."
                     hasPending -> "Purchase is pending payment clearance in Google Play."
                     notifyIfEmpty -> "No active SlabYard Pro purchases found for this Google account."
                     else -> current.statusMessage
