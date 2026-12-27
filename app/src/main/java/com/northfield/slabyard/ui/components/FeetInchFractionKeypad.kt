@@ -28,9 +28,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
-import com.northfield.slabyard.R
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import com.northfield.slabyard.R
 import com.northfield.slabyard.domain.engine.FeetInchParser
 import com.northfield.slabyard.ui.theme.TabularMetricLarge
 

@@ -39,11 +39,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
-import com.northfield.slabyard.R
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.northfield.slabyard.R
 import com.northfield.slabyard.domain.model.AppTab
 import com.northfield.slabyard.ui.components.ProUpgradeSheet
 import com.northfield.slabyard.ui.screens.BidLedgerScreen
