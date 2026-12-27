@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SlabYard</string>
+    <string name="brand_header_title">SLABYARD</string>
     <string name="widget_name">SlabYard Active Pour</string>
     <string name="widget_description">Shows active job cubic yards, truck splits, and launches Pour Timer.</string>
     <string name="notification_channel_pour_timer">Pour Schedule Timer</string>
@@ -11,11 +12,180 @@
     <string name="shortcut_pier_long">Calculate Sonotube Piers</string>
     <string name="shortcut_ledger_short">Bid Ledger</string>
     <string name="shortcut_ledger_long">Open Concrete Bid Ledger</string>
+
     <string name="tab_takeoff">Takeoff</string>
     <string name="tab_ledger">Bid Ledger</string>
     <string name="tab_mix_ai">Mix &amp; AI</string>
     <string name="tab_sync_pro">Sync &amp; Pro</string>
+
+    <string name="badge_pro_active">PRO ACTIVE</string>
+    <string name="badge_pro">PRO</string>
+
+    <string name="chooser_share_pdf_bid">Share Concrete Pour Bid PDF</string>
+    <string name="chooser_share_dispatch">Share Concrete Order</string>
+    <string name="chooser_share_csv">Share Ledger CSV</string>
+    <string name="chooser_share_backup">Share SlabYard Backup</string>
+
     <string name="action_save_pour">Save Pour</string>
     <string name="action_share_dispatch">Dispatch</string>
     <string name="action_pour_timer">Pour Timer</string>
+    <string name="pour_timer_stop_fmt">%1$dm %2$ds (Stop)</string>
+    <string name="banner_order_yards_fmt">%1$s yd³</string>
+    <string name="banner_net_waste_fmt">Net %1$s + %2$s%%</string>
+    <string name="banner_short_load_suffix"> (SHORT)</string>
+    <string name="banner_bag_equiv_fmt">%1$d×80lb | %2$d×60lb</string>
+
+    <string name="keypad_cancel">Cancel</string>
+    <string name="keypad_apply">Apply</string>
+    <string name="keypad_preview_in_fmt">= %1$s in</string>
+    <string name="keypad_preview_ft_fmt">= %1$s ft (%2$s)</string>
+    <string name="keypad_hint">Enter decimal or feet-inch fraction (e.g. 24\' 6-1/2\")</string>
+
+    <string name="canvas_header_sonotube">SONOTUBE PIER SECTION</string>
+    <string name="canvas_header_strip">STRIP FOOTING TRENCH</string>
+    <string name="canvas_header_monolithic">MONOLITHIC HAUNCH &amp; REBAR SECTION</string>
+    <string name="canvas_header_generic_fmt">%1$s CROSS-SECTION &amp; REBAR</string>
+    <string name="canvas_drag_hint">DRAG TO ADJUST</string>
+    <string name="canvas_rebar_summary_fmt">%1$dx 20ft bars (%2$s ft) • %3$d splices (%4$d\" ASTM) • %5$d chairs • %6$d wire rolls</string>
+    <string name="stepper_dia_fmt">Dia %1$s\"</string>
+    <string name="stepper_depth_fmt">Depth %1$s\"</string>
+    <string name="stepper_width_fmt">Width %1$s\"</string>
+    <string name="stepper_slab_fmt">Slab %1$s\"</string>
+    <string name="stepper_haunch_fmt">Haunch %1$s\"</string>
+    <string name="canvas_rebar_oc_fmt">%1$s @ %2$s</string>
+    <string name="canvas_rebar_off">Rebar Off</string>
+
+    <string name="paywall_title">SLABYARD PRO CONTRACTOR SUITE</string>
+    <string name="paywall_subtitle" formatted="false">Core slab, footing, Sonotube, and rebar math stays 100% free &amp; offline forever. Upgrade for PDF bids, Gemini 2.5 Flash sketch takeoff, and cloud sync.</string>
+    <string name="paywall_pending_notice">Payment pending verification in Google Play. Pro unlocks automatically once cleared.</string>
+    <string name="paywall_restore_purchases">Restore Google Play Purchases</string>
+    <string name="paywall_close">Close</string>
+    <string name="paywall_feature_ai">AI Sketch &amp; Batch Ticket Takeoff (Gemini 2.5 Flash via Photo Picker)</string>
+    <string name="paywall_feature_pdf">Client-Ready Branded PDF Pour Bid &amp; Pump/Finish Schedule</string>
+    <string name="paywall_feature_sync">Multi-Device Crew Cloud Sync (Identity Platform + Firestore)</string>
+    <string name="paywall_feature_presets">Unlimited Custom Ready-Mix Plant PSI &amp; Short-Load Presets</string>
+    <string name="paywall_tier_best_value_fmt">%1$s (BEST VALUE)</string>
+    <string name="paywall_select">Select</string>
+    <string name="offline_pro_preview_title">Offline Pro Preview (QA / Test)</string>
+    <string name="paywall_offline_preview_desc">Test PDF Bid, AI Takeoff &amp; Cloud Sync UI offline without Play Store billing.</string>
+
+    <string name="section_pour_shape">POUR SHAPE &amp; ELEMENT</string>
+    <string name="label_pour_element_name">Pour Element Label</string>
+    <string name="tile_slab_length">Slab Length</string>
+    <string name="tile_slab_width">Slab Width</string>
+    <string name="tile_wing_length">Wing Length</string>
+    <string name="tile_wing_width">Wing Width</string>
+    <string name="tile_slab_depth">Slab Depth</string>
+    <string name="tile_haunch_wd">Haunch W × D</string>
+    <string name="tile_thickness">Thickness</string>
+    <string name="tile_mix_rate">Mix Rate</string>
+    <string name="tile_trench_run">Trench Run</string>
+    <string name="tile_trench_width">Trench Width</string>
+    <string name="tile_trench_depth">Trench Depth</string>
+    <string name="tile_pier_diameter">Pier Diameter</string>
+    <string name="tile_pier_depth">Pier Depth</string>
+    <string name="keypad_title_length">Main Length / Run (ft)</string>
+    <string name="keypad_title_width">Main Width (ft)</string>
+    <string name="keypad_title_wing_length">L-Wing Length (ft)</string>
+    <string name="keypad_title_wing_width">L-Wing Width (ft)</string>
+    <string name="keypad_title_thickness">Slab Thickness (in)</string>
+    <string name="keypad_title_haunch_width">Haunch / Footing Width (in)</string>
+    <string name="keypad_title_haunch_depth">Haunch / Footing Depth (in)</string>
+    <string name="keypad_title_pier_diameter">Sonotube Diameter (in)</string>
+    <string name="keypad_title_pier_depth">Sonotube Depth (in)</string>
+    <string name="keypad_title_price">Ready-Mix $/yd³</string>
+    <string name="label_pier_count_fmt">Pier Count: %1$d</string>
+    <string name="label_bell_base">Bell Base</string>
+    <string name="label_waste_factor">Slump &amp; Subgrade Waste Factor</string>
+    <string name="chip_truck_cap_fmt">%1$d yd³ Truck</string>
+    <string name="label_include_rebar">Include Rebar Mat &amp; ASTM Splices</string>
+    <string name="section_material_bags">MATERIAL &amp; BAG EQUIVALENTS</string>
+    <string name="ledger_pour_footprint">Pour Footprint</string>
+    <string name="ledger_sq_ft_fmt">%1$s sq ft</string>
+    <string name="ledger_net_volume">Net Concrete Volume</string>
+    <string name="ledger_cu_ft_yd_fmt">%1$s cu ft (%2$s yd³)</string>
+    <string name="ledger_waste_allowance">Waste Allowance</string>
+    <string name="ledger_bag_sizes">80-lb / 60-lb / 40-lb Bags</string>
+    <string name="ledger_bags_triplet_fmt">%1$d / %2$d / %3$d bags</string>
+    <string name="ledger_rebar_stock">Rebar Stock (20 ft)</string>
+    <string name="ledger_rebar_stock_val_fmt">%1$d bars • %2$s lbs</string>
+    <string name="ledger_astm_splices_fmt">ASTM Lap Splices (%1$d\")</string>
+    <string name="ledger_astm_splices_val_fmt">%1$d splices • %2$d chairs</string>
+    <string name="warning_short_load_fee">Notice: Final truck load is under 4.0 yd³ — check supplier short-load fee.</string>
+
+    <string name="ledger_empty_title">No pours saved to this job yet</string>
+    <string name="ledger_empty_subtitle">Tap \'Save Pour\' on Takeoff to log slabs, haunches, or footings here.</string>
+    <string name="section_active_job_ledger">ACTIVE JOB LEDGER</string>
+    <string name="action_new_job">New Job</string>
+    <string name="ledger_total_order">Total Order</string>
+    <string name="ledger_rebar_material">Rebar &amp; Material</string>
+    <string name="ledger_export_pdf_bid">Export PDF Bid</string>
+    <string name="ledger_pdf_bid_pro">PDF Bid (Pro)</string>
+    <string name="ledger_export_csv">CSV</string>
+    <string name="ledger_export_json">JSON Backup</string>
+    <string name="cd_delete_pour_entry">Delete pour entry</string>
+    <string name="ledger_entry_stats_fmt">%1$d trucks • %2$dx 80lb bags • %3$dx 20ft rebar • $%4$s</string>
+    <string name="action_load_calculator">Load into Calculator</string>
+    <string name="dialog_new_project_title">New Concrete Job Site</string>
+    <string name="label_job_name">Job Name</string>
+    <string name="label_client_name">Client Name</string>
+    <string name="label_site_address">Site Address</string>
+    <string name="action_create">Create</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="dialog_delete_title">Delete Pour Entry?</string>
+    <string name="dialog_delete_message_fmt">Remove \'%1$s\' from the project bid ledger?</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_keep">Keep</string>
+
+    <string name="section_mix_presets">LOCAL READY-MIX SUPPLIER PRESETS</string>
+    <string name="section_ai_takeoff">PHOTO-TO-POUR TAKEOFF (GEMINI 2.5 FLASH)</string>
+    <string name="ai_takeoff_subtitle">Snap or pick a slab sketch or ready-mix ticket via Photo Picker to extract dimensions, rebar spacing, and $/yd³.</string>
+    <string name="action_scan_sketch">Scan Sketch Photo</string>
+    <string name="action_scan_sketch_pro">Scan Sketch (Pro)</string>
+    <string name="action_preview_ticket">Preview Ticket Parse</string>
+    <string name="ai_extracting_status">Extracting slab dimensions &amp; rebar schedule…</string>
+    <string name="ai_source_fmt">Source: %1$s</string>
+    <string name="action_load_clipboard">Load into Field Clipboard</string>
+    <string name="preset_meta_fmt">%1$d PSI • $%2$s/yd³ • %3$s yd³/truck</string>
+    <string name="action_apply">Apply</string>
+    <string name="section_add_preset">ADD PLANT MIX PRESET</string>
+    <string name="label_batch_plant_name">Batch Plant / Mix Name</string>
+    <string name="label_psi">PSI</string>
+    <string name="label_price_per_yd">$/yd³</string>
+    <string name="label_truck_capacity">Truck Capacity (yd³)</string>
+    <string name="action_save_preset">Save Plant Preset</string>
+
+    <string name="section_pro_billing">SLABYARD PRO &amp; GOOGLE PLAY BILLING</string>
+    <string name="label_active_plan_fmt">Active Plan: %1$s</string>
+    <string name="action_manage_pro">Manage Pro Plans</string>
+    <string name="action_upgrade_pro">Upgrade to Pro</string>
+    <string name="action_restore_purchases">Restore Purchases</string>
+    <string name="settings_offline_preview_desc">Unlock Pro PDF &amp; AI previews offline for verification.</string>
+    <string name="section_crew_sync">CREW CLOUD SYNC (OPTIONAL)</string>
+    <string name="sync_signed_in_fmt">Signed in: %1$s (Tenant %2$s)</string>
+    <string name="sync_offline_desc_fmt">Offline-first local mode. Optional Google Sign-In syncs projects to Firestore (%1$s).</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="action_push_backup">Push Backup</string>
+    <string name="action_pull_backup">Pull Backup</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="section_pdf_letterhead">PDF BID LETTERHEAD &amp; TERMS</string>
+    <string name="label_company_name">Company Name</string>
+    <string name="label_license_phone">Contractor License / Phone</string>
+    <string name="label_bid_terms">Pump, Finish &amp; Bid Terms</string>
+    <string name="action_save_letterhead">Save Letterhead</string>
+    <string name="section_appearance_privacy">APPEARANCE &amp; PRIVACY</string>
+    <string name="theme_system">System</string>
+    <string name="theme_sun_glare_light">Sun-Glare Light</string>
+    <string name="theme_night_pour_dark">Night Pour Dark</string>
+    <string name="label_dynamic_color">Material You Dynamic Color</string>
+    <string name="action_privacy_policy">Privacy Policy</string>
+
+    <string name="widget_header_fmt">SLABYARD • %1$s</string>
+    <string name="widget_trucks_fmt">%1$d trucks</string>
+    <string name="widget_footer_fmt">+%1$s%% waste • %2$d × 80lb • Tap: Pour Timer</string>
+    <string name="notify_pour_timer_title_fmt">Pour Timer: %1$s (%2$s yd³)</string>
+    <string name="notify_pour_timer_text_fmt">Truck %1$d of %2$d • %3$dm workability window</string>
+    <string name="notify_action_add_15m">+15m Check</string>
+    <string name="notify_action_next_truck">Next Truck</string>
+    <string name="notify_action_finish">Finish</string>
 </resources>

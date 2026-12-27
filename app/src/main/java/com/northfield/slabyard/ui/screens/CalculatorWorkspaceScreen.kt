@@ -31,7 +31,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.northfield.slabyard.R
 import com.northfield.slabyard.domain.engine.FeetInchParser
 import com.northfield.slabyard.domain.model.PourShape
 import com.northfield.slabyard.domain.model.RebarBarSize
@@ -45,19 +47,19 @@ import com.northfield.slabyard.ui.theme.TabularMetricMedium
 import kotlin.math.roundToInt
 
 private enum class KeypadTarget(
-    val title: String,
+    val titleRes: Int,
     val isInches: Boolean = false,
 ) {
-    LENGTH("Main Length / Run (ft)"),
-    WIDTH("Main Width (ft)"),
-    WING_LENGTH("L-Wing Length (ft)"),
-    WING_WIDTH("L-Wing Width (ft)"),
-    THICKNESS("Slab Thickness (in)", isInches = true),
-    HAUNCH_WIDTH("Haunch / Footing Width (in)", isInches = true),
-    HAUNCH_DEPTH("Haunch / Footing Depth (in)", isInches = true),
-    PIER_DIAMETER("Sonotube Diameter (in)", isInches = true),
-    PIER_DEPTH("Sonotube Depth (in)", isInches = true),
-    PRICE_PER_YARD("Ready-Mix $/yd³"),
+    LENGTH(R.string.keypad_title_length),
+    WIDTH(R.string.keypad_title_width),
+    WING_LENGTH(R.string.keypad_title_wing_length),
+    WING_WIDTH(R.string.keypad_title_wing_width),
+    THICKNESS(R.string.keypad_title_thickness, isInches = true),
+    HAUNCH_WIDTH(R.string.keypad_title_haunch_width, isInches = true),
+    HAUNCH_DEPTH(R.string.keypad_title_haunch_depth, isInches = true),
+    PIER_DIAMETER(R.string.keypad_title_pier_diameter, isInches = true),
+    PIER_DEPTH(R.string.keypad_title_pier_depth, isInches = true),
+    PRICE_PER_YARD(R.string.keypad_title_price),
 }
 
 @Composable
@@ -163,7 +165,7 @@ private fun KeypadHost(
 ) {
     val initial = initialValueForTarget(target, input)
     FeetInchFractionKeypadSheet(
-        fieldTitle = target.title,
+        fieldTitle = stringResource(target.titleRes),
         initialFeet = initial,
         isInchesMode = target.isInches,
         onDismiss = onDismiss,
@@ -223,7 +225,7 @@ private fun GeometryControlsSection(
         modifier = Modifier.fillMaxWidth().border(1.dp, colors.outlineVariant, MaterialTheme.shapes.medium),
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("POUR SHAPE & ELEMENT", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.section_pour_shape), style = MaterialTheme.typography.labelLarge)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -240,7 +242,7 @@ private fun GeometryControlsSection(
             OutlinedTextField(
                 value = input.name,
                 onValueChange = { text -> onUpdateInput { it.copy(name = text.take(50)) } },
-                label = { Text("Pour Element Label") },
+                label = { Text(stringResource(R.string.label_pour_element_name)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().testTag("element_name_field"),
             )
@@ -275,22 +277,22 @@ private fun SlabDimensionFields(
     onOpenKeypad: (KeypadTarget) -> Unit,
 ) {
     DimensionTileRow(
-        leftLabel = "Slab Length",
+        leftLabel = stringResource(R.string.tile_slab_length),
         leftValue = FeetInchParser.formatFeetInches(input.lengthFt),
         leftTag = "dim_length_tile",
         onLeftClick = { onOpenKeypad(KeypadTarget.LENGTH) },
-        rightLabel = "Slab Width",
+        rightLabel = stringResource(R.string.tile_slab_width),
         rightValue = FeetInchParser.formatFeetInches(input.widthFt),
         rightTag = "dim_width_tile",
         onRightClick = { onOpenKeypad(KeypadTarget.WIDTH) },
     )
     if (input.shape == PourShape.L_SHAPED_SLAB) {
         DimensionTileRow(
-            leftLabel = "Wing Length",
+            leftLabel = stringResource(R.string.tile_wing_length),
             leftValue = FeetInchParser.formatFeetInches(input.wingLengthFt),
             leftTag = "dim_wing_length_tile",
             onLeftClick = { onOpenKeypad(KeypadTarget.WING_LENGTH) },
-            rightLabel = "Wing Width",
+            rightLabel = stringResource(R.string.tile_wing_width),
             rightValue = FeetInchParser.formatFeetInches(input.wingWidthFt),
             rightTag = "dim_wing_width_tile",
             onRightClick = { onOpenKeypad(KeypadTarget.WING_WIDTH) },
@@ -300,22 +302,22 @@ private fun SlabDimensionFields(
         val hw = FeetInchParser.formatDecimal(input.haunchWidthIn, 0)
         val hd = FeetInchParser.formatDecimal(input.haunchDepthIn, 0)
         DimensionTileRow(
-            leftLabel = "Slab Depth",
+            leftLabel = stringResource(R.string.tile_slab_depth),
             leftValue = "${FeetInchParser.formatDecimal(input.thicknessIn, 1)}\"",
             leftTag = "dim_thickness_tile",
             onLeftClick = { onOpenKeypad(KeypadTarget.THICKNESS) },
-            rightLabel = "Haunch W × D",
+            rightLabel = stringResource(R.string.tile_haunch_wd),
             rightValue = "$hw\"×$hd\"",
             rightTag = "dim_haunch_tile",
             onRightClick = { onOpenKeypad(KeypadTarget.HAUNCH_DEPTH) },
         )
     } else {
         DimensionTileRow(
-            leftLabel = "Thickness",
+            leftLabel = stringResource(R.string.tile_thickness),
             leftValue = "${FeetInchParser.formatDecimal(input.thicknessIn, 1)}\"",
             leftTag = "dim_thickness_tile",
             onLeftClick = { onOpenKeypad(KeypadTarget.THICKNESS) },
-            rightLabel = "Mix Rate",
+            rightLabel = stringResource(R.string.tile_mix_rate),
             rightValue = "$${FeetInchParser.formatDecimal(input.pricePerYardUsd, 0)}/yd³",
             rightTag = "dim_price_tile",
             onRightClick = { onOpenKeypad(KeypadTarget.PRICE_PER_YARD) },
@@ -329,21 +331,21 @@ private fun StripFootingDimensionFields(
     onOpenKeypad: (KeypadTarget) -> Unit,
 ) {
     DimensionTileRow(
-        leftLabel = "Trench Run",
+        leftLabel = stringResource(R.string.tile_trench_run),
         leftValue = FeetInchParser.formatFeetInches(input.lengthFt),
         leftTag = "dim_length_tile",
         onLeftClick = { onOpenKeypad(KeypadTarget.LENGTH) },
-        rightLabel = "Trench Width",
+        rightLabel = stringResource(R.string.tile_trench_width),
         rightValue = "${FeetInchParser.formatDecimal(input.haunchWidthIn, 0)}\"",
         rightTag = "dim_haunch_width_tile",
         onRightClick = { onOpenKeypad(KeypadTarget.HAUNCH_WIDTH) },
     )
     DimensionTileRow(
-        leftLabel = "Trench Depth",
+        leftLabel = stringResource(R.string.tile_trench_depth),
         leftValue = "${FeetInchParser.formatDecimal(input.haunchDepthIn, 0)}\"",
         leftTag = "dim_haunch_depth_tile",
         onLeftClick = { onOpenKeypad(KeypadTarget.HAUNCH_DEPTH) },
-        rightLabel = "Mix Rate",
+        rightLabel = stringResource(R.string.tile_mix_rate),
         rightValue = "$${FeetInchParser.formatDecimal(input.pricePerYardUsd, 0)}/yd³",
         rightTag = "dim_price_tile",
         onRightClick = { onOpenKeypad(KeypadTarget.PRICE_PER_YARD) },
@@ -358,11 +360,11 @@ private fun SonotubeDimensionFields(
     onOpenKeypad: (KeypadTarget) -> Unit,
 ) {
     DimensionTileRow(
-        leftLabel = "Pier Diameter",
+        leftLabel = stringResource(R.string.tile_pier_diameter),
         leftValue = "${FeetInchParser.formatDecimal(input.pierDiameterIn, 0)}\"",
         leftTag = "dim_pier_dia_tile",
         onLeftClick = { onOpenKeypad(KeypadTarget.PIER_DIAMETER) },
-        rightLabel = "Pier Depth",
+        rightLabel = stringResource(R.string.tile_pier_depth),
         rightValue = "${FeetInchParser.formatDecimal(input.pierDepthIn, 0)}\"",
         rightTag = "dim_pier_depth_tile",
         onRightClick = { onOpenKeypad(KeypadTarget.PIER_DEPTH) },
@@ -373,7 +375,10 @@ private fun SonotubeDimensionFields(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Pier Count: ${input.pierCount}", style = MaterialTheme.typography.titleSmall)
+            Text(
+                stringResource(R.string.label_pier_count_fmt, input.pierCount),
+                style = MaterialTheme.typography.titleSmall,
+            )
             FilterChip(
                 selected = false,
                 onClick = { onUpdateInput { it.copy(pierCount = (it.pierCount - 1).coerceAtLeast(1)) } },
@@ -388,7 +393,7 @@ private fun SonotubeDimensionFields(
             )
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Bell Base", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.label_bell_base), style = MaterialTheme.typography.labelLarge)
             Switch(
                 checked = input.hasBellBase,
                 onCheckedChange = { checked -> onUpdateInput { it.copy(hasBellBase = checked) } },
@@ -411,7 +416,7 @@ private fun WasteAndTruckControls(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Slump & Subgrade Waste Factor",
+                text = stringResource(R.string.label_waste_factor),
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
@@ -433,7 +438,7 @@ private fun WasteAndTruckControls(
                 FilterChip(
                     selected = input.truckCapacityYd3 == cap,
                     onClick = { onUpdateInput { it.copy(truckCapacityYd3 = cap) } },
-                    label = { Text("${cap.toInt()} yd³ Truck") },
+                    label = { Text(stringResource(R.string.chip_truck_cap_fmt, cap.toInt())) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
@@ -453,7 +458,7 @@ private fun RebarSelectionControls(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Include Rebar Mat & ASTM Splices",
+            text = stringResource(R.string.label_include_rebar),
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.weight(1f).padding(end = 8.dp),
         )
@@ -538,26 +543,46 @@ private fun TakeoffBreakdownCard(state: SlabYardUiState) {
         modifier = Modifier.fillMaxWidth().border(1.dp, colors.outlineVariant, MaterialTheme.shapes.medium),
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("MATERIAL & BAG EQUIVALENTS", style = MaterialTheme.typography.labelLarge)
-            LedgerLine("Pour Footprint", "${FeetInchParser.formatDecimal(r.areaSqFt, 1)} sq ft")
+            Text(stringResource(R.string.section_material_bags), style = MaterialTheme.typography.labelLarge)
+            LedgerLine(
+                stringResource(R.string.ledger_pour_footprint),
+                stringResource(R.string.ledger_sq_ft_fmt, FeetInchParser.formatDecimal(r.areaSqFt, 1)),
+            )
             val cuFtStr = FeetInchParser.formatDecimal(r.netCubicFeet, 1)
             val ydStr = FeetInchParser.formatDecimal(r.netCubicYards)
-            LedgerLine("Net Concrete Volume", "$cuFtStr cu ft ($ydStr yd³)")
-            LedgerLine("Waste Allowance", "+${FeetInchParser.formatDecimal(r.wasteCubicYards)} yd³")
-            LedgerLine("80-lb / 60-lb / 40-lb Bags", "${r.bags80Lb} / ${r.bags60Lb} / ${r.bags40Lb} bags")
+            LedgerLine(
+                stringResource(R.string.ledger_net_volume),
+                stringResource(R.string.ledger_cu_ft_yd_fmt, cuFtStr, ydStr),
+            )
+            LedgerLine(
+                stringResource(R.string.ledger_waste_allowance),
+                "+${stringResource(R.string.banner_order_yards_fmt, FeetInchParser.formatDecimal(r.wasteCubicYards))}",
+            )
+            LedgerLine(
+                stringResource(R.string.ledger_bag_sizes),
+                stringResource(R.string.ledger_bags_triplet_fmt, r.bags80Lb, r.bags60Lb, r.bags40Lb),
+            )
             if (state.clipboardInput.includeRebar) {
                 LedgerLine(
-                    "Rebar Stock (20 ft)",
-                    "${r.rebar.stock20FtBars} bars • ${FeetInchParser.formatDecimal(r.rebar.totalWeightLbs, 0)} lbs",
+                    stringResource(R.string.ledger_rebar_stock),
+                    stringResource(
+                        R.string.ledger_rebar_stock_val_fmt,
+                        r.rebar.stock20FtBars,
+                        FeetInchParser.formatDecimal(r.rebar.totalWeightLbs, 0),
+                    ),
                 )
                 LedgerLine(
-                    "ASTM Lap Splices (${r.rebar.lapSpliceInches}\")",
-                    "${r.rebar.lapSpliceCount} splices • ${r.rebar.chairCount} chairs",
+                    stringResource(R.string.ledger_astm_splices_fmt, r.rebar.lapSpliceInches),
+                    stringResource(
+                        R.string.ledger_astm_splices_val_fmt,
+                        r.rebar.lapSpliceCount,
+                        r.rebar.chairCount,
+                    ),
                 )
             }
             if (r.hasShortLoadFeeRisk) {
                 Text(
-                    text = "Notice: Final truck load is under 4.0 yd³ — check supplier short-load fee.",
+                    text = stringResource(R.string.warning_short_load_fee),
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.error,
                 )

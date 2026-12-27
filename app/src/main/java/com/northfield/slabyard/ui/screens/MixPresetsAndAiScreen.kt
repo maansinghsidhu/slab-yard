@@ -34,8 +34,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.northfield.slabyard.R
 import com.northfield.slabyard.domain.engine.FeetInchParser
 import com.northfield.slabyard.domain.model.AiTakeoffDraft
 import com.northfield.slabyard.domain.model.SupplierMixPreset
@@ -67,7 +69,7 @@ fun MixPresetsAndAiScreen(
             )
         }
         item {
-            Text("LOCAL READY-MIX SUPPLIER PRESETS", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.section_mix_presets), style = MaterialTheme.typography.labelLarge)
         }
         items(state.supplierPresets, key = { it.id }) { preset ->
             SupplierPresetCard(preset = preset, onApplyPreset = { onApplyPreset(preset) })
@@ -94,11 +96,9 @@ private fun AiTakeoffCard(
         modifier = Modifier.fillMaxWidth().border(1.dp, colors.outlineVariant, MaterialTheme.shapes.medium),
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("PHOTO-TO-POUR TAKEOFF (GEMINI 2.5 FLASH)", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.section_ai_takeoff), style = MaterialTheme.typography.labelLarge)
             Text(
-                text =
-                    "Snap or pick a slab sketch or ready-mix ticket via Photo Picker " +
-                        "to extract dimensions, rebar spacing, and $/yd³.",
+                text = stringResource(R.string.ai_takeoff_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.onSurfaceVariant,
             )
@@ -112,14 +112,20 @@ private fun AiTakeoffCard(
                     modifier = Modifier.heightIn(min = 48.dp).testTag("ai_pick_photo_button"),
                 ) {
                     Icon(Icons.Default.CameraAlt, contentDescription = null)
-                    Text(if (state.entitlement.isPro) " Scan Sketch Photo" else " Scan Sketch (Pro)")
+                    val scanLabel =
+                        if (state.entitlement.isPro) {
+                            stringResource(R.string.action_scan_sketch)
+                        } else {
+                            stringResource(R.string.action_scan_sketch_pro)
+                        }
+                    Text(" $scanLabel")
                 }
                 FilledTonalButton(
                     onClick = { if (state.entitlement.isPro) onRunSampleAiParse() else onOpenPaywall() },
                     enabled = !state.isAiParsing,
                     modifier = Modifier.heightIn(min = 48.dp).testTag("ai_sample_takeoff_button"),
                 ) {
-                    Text("Preview Ticket Parse")
+                    Text(stringResource(R.string.action_preview_ticket))
                 }
             }
             if (state.isAiParsing) {
@@ -128,7 +134,7 @@ private fun AiTakeoffCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     CircularProgressIndicator()
-                    Text("Extracting slab dimensions & rebar schedule...", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.ai_extracting_status), style = MaterialTheme.typography.bodySmall)
                 }
             }
             state.aiDraft?.let { draft ->
@@ -152,7 +158,7 @@ private fun AiTakeoffCard(
                             color = colors.onSecondaryContainer,
                         )
                         Text(
-                            text = "Source: ${draft.sourceLabel}",
+                            text = stringResource(R.string.ai_source_fmt, draft.sourceLabel),
                             style = MaterialTheme.typography.labelSmall,
                             color = colors.onSecondaryContainer,
                         )
@@ -160,7 +166,7 @@ private fun AiTakeoffCard(
                             onClick = { onApplyAiDraft(draft) },
                             modifier = Modifier.heightIn(min = 48.dp).testTag("apply_ai_draft_button"),
                         ) {
-                            Text("Load into Field Clipboard")
+                            Text(stringResource(R.string.action_load_clipboard))
                         }
                     }
                 }
@@ -196,7 +202,7 @@ private fun SupplierPresetCard(
                 val priceStr = FeetInchParser.formatDecimal(preset.pricePerYardUsd, 0)
                 val capStr = FeetInchParser.formatDecimal(preset.truckCapacityYd3, 0)
                 Text(
-                    text = "${preset.psiRating} PSI • $$priceStr/yd³ • $capStr yd³/truck",
+                    text = stringResource(R.string.preset_meta_fmt, preset.psiRating, priceStr, capStr),
                     style = MaterialTheme.typography.labelMedium,
                     color = colors.primary,
                 )
@@ -205,7 +211,7 @@ private fun SupplierPresetCard(
                 }
             }
             OutlinedButton(onClick = onApplyPreset, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Apply")
+                Text(stringResource(R.string.action_apply))
             }
         }
     }
@@ -227,11 +233,11 @@ private fun AddPresetCard(
         modifier = Modifier.fillMaxWidth().border(1.dp, colors.outlineVariant, MaterialTheme.shapes.medium),
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("ADD PLANT MIX PRESET", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.section_add_preset), style = MaterialTheme.typography.labelLarge)
             OutlinedTextField(
                 value = supplierName,
                 onValueChange = { supplierName = it },
-                label = { Text("Batch Plant / Mix Name") },
+                label = { Text(stringResource(R.string.label_batch_plant_name)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -239,7 +245,7 @@ private fun AddPresetCard(
                 OutlinedTextField(
                     value = psiText,
                     onValueChange = { psiText = it },
-                    label = { Text("PSI", maxLines = 1) },
+                    label = { Text(stringResource(R.string.label_psi), maxLines = 1) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
                     modifier = Modifier.weight(1f),
@@ -247,7 +253,7 @@ private fun AddPresetCard(
                 OutlinedTextField(
                     value = priceText,
                     onValueChange = { priceText = it },
-                    label = { Text("$/yd³", maxLines = 1) },
+                    label = { Text(stringResource(R.string.label_price_per_yd), maxLines = 1) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
                     modifier = Modifier.weight(1f),
@@ -256,7 +262,7 @@ private fun AddPresetCard(
             OutlinedTextField(
                 value = capText,
                 onValueChange = { capText = it },
-                label = { Text("Truck Capacity (yd³)") },
+                label = { Text(stringResource(R.string.label_truck_capacity)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
@@ -274,7 +280,7 @@ private fun AddPresetCard(
                 enabled = supplierName.isNotBlank(),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Save Plant Preset")
+                Text(stringResource(R.string.action_save_preset))
             }
         }
     }

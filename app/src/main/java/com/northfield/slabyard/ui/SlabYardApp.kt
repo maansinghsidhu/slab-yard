@@ -37,7 +37,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
+import com.northfield.slabyard.R
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.core.content.FileProvider
@@ -83,7 +85,12 @@ fun SlabYardApp(viewModel: SlabYardViewModel) {
 
     LaunchedEffect(state.generatedBidPdf) {
         val pdfFile = state.generatedBidPdf ?: return@LaunchedEffect
-        shareGeneratedFile(context, pdfFile, "application/pdf", "Share Concrete Pour Bid PDF")
+        shareGeneratedFile(
+            context,
+            pdfFile,
+            "application/pdf",
+            context.getString(R.string.chooser_share_pdf_bid),
+        )
         viewModel.clearGeneratedPdf()
     }
 
@@ -98,7 +105,12 @@ fun SlabYardApp(viewModel: SlabYardViewModel) {
                 snackbarHost = { SnackbarHost(snackbarHostState) },
                 topBar = {
                     TopAppBar(
-                        title = { Text(text = "SLABYARD", style = MaterialTheme.typography.headlineSmall) },
+                        title = {
+                            Text(
+                                text = stringResource(R.string.brand_header_title),
+                                style = MaterialTheme.typography.headlineSmall,
+                            )
+                        },
                         colors =
                             TopAppBarDefaults.topAppBarColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceContainer,
@@ -110,7 +122,12 @@ fun SlabYardApp(viewModel: SlabYardViewModel) {
                                 modifier = Modifier.testTag("top_pro_badge_button"),
                             ) {
                                 Text(
-                                    text = if (state.entitlement.isPro) "PRO ACTIVE" else "PRO",
+                                    text =
+                                        if (state.entitlement.isPro) {
+                                            stringResource(R.string.badge_pro_active)
+                                        } else {
+                                            stringResource(R.string.badge_pro)
+                                        },
                                     color = MaterialTheme.colorScheme.primary,
                                     style = MaterialTheme.typography.labelLarge,
                                 )
@@ -164,11 +181,18 @@ private fun SlabYardBottomNav(
                     AppTab.MIX_AI -> Icons.Default.Factory
                     AppTab.SYNC_PRO -> Icons.Default.CloudSync
                 }
+                val tabLabel =
+                    when (tab) {
+                        AppTab.TAKEOFF -> stringResource(R.string.tab_takeoff)
+                        AppTab.LEDGER -> stringResource(R.string.tab_ledger)
+                        AppTab.MIX_AI -> stringResource(R.string.tab_mix_ai)
+                        AppTab.SYNC_PRO -> stringResource(R.string.tab_sync_pro)
+                    }
             NavigationBarItem(
                 selected = selectedTab == tab,
                 onClick = { onSelectTab(tab) },
-                icon = { Icon(icon, contentDescription = tab.label) },
-                label = { Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                icon = { Icon(icon, contentDescription = tabLabel) },
+                label = { Text(tabLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier.testTag("nav_${tab.name.lowercase()}"),
             )
         }
@@ -194,7 +218,11 @@ private fun SlabYardTabContent(
                 onUpdateInput = viewModel::updateClipboard,
                 onSaveToLedger = viewModel::saveCurrentToLedger,
                 onShareDispatch = {
-                    shareTextIntent(context, viewModel.buildDispatcherSummaryText(), "Share Concrete Order")
+                    shareTextIntent(
+                        context,
+                        viewModel.buildDispatcherSummaryText(),
+                        context.getString(R.string.chooser_share_dispatch),
+                    )
                 },
                 onTogglePourTimer = {
                     if (state.pourTimerRemainingSeconds > 0) {
@@ -225,12 +253,21 @@ private fun SlabYardTabContent(
                                 val dir = File(context.cacheDir, "exports").apply { mkdirs() }
                                 File(dir, "slabyard-ledger.csv").apply { writeText(csv) }
                             }
-                        shareGeneratedFile(context, file, "text/csv", "Share Ledger CSV")
+                        shareGeneratedFile(
+                            context,
+                            file,
+                            "text/csv",
+                            context.getString(R.string.chooser_share_csv),
+                        )
                     }
                 },
                 onExportBackupJson = {
                     coroutineScope.launch {
-                        shareTextIntent(context, viewModel.exportBackupJson(), "Share SlabYard Backup")
+                        shareTextIntent(
+                            context,
+                            viewModel.exportBackupJson(),
+                            context.getString(R.string.chooser_share_backup),
+                        )
                     }
                 },
                 onGenerateProPdfBid = viewModel::generateClientBidPdf,

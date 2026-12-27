@@ -35,6 +35,8 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import com.northfield.slabyard.R
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -124,9 +126,15 @@ fun MonolithicSlabRebarCanvas(
                 val ftStr = FeetInchParser.formatDecimal(result.rebar.totalLinearFeet, 0)
                 Text(
                     text =
-                        "${result.rebar.stock20FtBars}x 20ft bars ($ftStr ft) • " +
-                            "${result.rebar.lapSpliceCount} splices (${result.rebar.lapSpliceInches}\" ASTM) • " +
-                            "${result.rebar.chairCount} chairs • ${result.rebar.tieWireRolls} wire rolls",
+                        stringResource(
+                            R.string.canvas_rebar_summary_fmt,
+                            result.rebar.stock20FtBars,
+                            ftStr,
+                            result.rebar.lapSpliceCount,
+                            result.rebar.lapSpliceInches,
+                            result.rebar.chairCount,
+                            result.rebar.tieWireRolls,
+                        ),
                     style = MaterialTheme.typography.labelMedium,
                     color = colors.onSurfaceVariant,
                     modifier = Modifier.testTag("rebar_summary_line"),
@@ -146,10 +154,10 @@ private fun CanvasHeaderRow(shape: PourShape) {
     ) {
         val header =
             when (shape) {
-                PourShape.SONOTUBE_PIER -> "SONOTUBE PIER SECTION"
-                PourShape.STRIP_FOOTING -> "STRIP FOOTING TRENCH"
-                PourShape.MONOLITHIC_SLAB -> "MONOLITHIC HAUNCH & REBAR SECTION"
-                else -> "${shape.shortTag} CROSS-SECTION & REBAR"
+                PourShape.SONOTUBE_PIER -> stringResource(R.string.canvas_header_sonotube)
+                PourShape.STRIP_FOOTING -> stringResource(R.string.canvas_header_strip)
+                PourShape.MONOLITHIC_SLAB -> stringResource(R.string.canvas_header_monolithic)
+                else -> stringResource(R.string.canvas_header_generic_fmt, shape.shortTag)
             }
         Text(
             text = header,
@@ -157,7 +165,11 @@ private fun CanvasHeaderRow(shape: PourShape) {
             color = colors.onSurface,
             modifier = Modifier.weight(1f).padding(end = 8.dp),
         )
-        Text(text = "DRAG TO ADJUST", style = MaterialTheme.typography.labelSmall, color = colors.primary)
+        Text(
+            text = stringResource(R.string.canvas_drag_hint),
+            style = MaterialTheme.typography.labelSmall,
+            color = colors.primary,
+        )
     }
 }
 
@@ -186,14 +198,14 @@ private fun SonotubeSteppers(
     onUpdateInput: ((SlabElementInput) -> SlabElementInput) -> Unit,
 ) {
     StepperChip(
-        label = "Dia ${FeetInchParser.formatDecimal(input.pierDiameterIn, 0)}\"",
+        label = stringResource(R.string.stepper_dia_fmt, FeetInchParser.formatDecimal(input.pierDiameterIn, 0)),
         decTag = "canvas_dec_primary",
         incTag = "canvas_inc_primary",
         onDec = { onUpdateInput { cur -> cur.copy(pierDiameterIn = (cur.pierDiameterIn - 2.0).coerceIn(8.0, 36.0)) } },
         onInc = { onUpdateInput { cur -> cur.copy(pierDiameterIn = (cur.pierDiameterIn + 2.0).coerceIn(8.0, 36.0)) } },
     )
     StepperChip(
-        label = "Depth ${FeetInchParser.formatDecimal(input.pierDepthIn, 0)}\"",
+        label = stringResource(R.string.stepper_depth_fmt, FeetInchParser.formatDecimal(input.pierDepthIn, 0)),
         decTag = "canvas_dec_secondary",
         incTag = "canvas_inc_secondary",
         onDec = { onUpdateInput { cur -> cur.copy(pierDepthIn = (cur.pierDepthIn - 6.0).coerceIn(18.0, 120.0)) } },
@@ -207,14 +219,14 @@ private fun StripFootingSteppers(
     onUpdateInput: ((SlabElementInput) -> SlabElementInput) -> Unit,
 ) {
     StepperChip(
-        label = "Width ${FeetInchParser.formatDecimal(input.haunchWidthIn, 0)}\"",
+        label = stringResource(R.string.stepper_width_fmt, FeetInchParser.formatDecimal(input.haunchWidthIn, 0)),
         decTag = "canvas_dec_primary",
         incTag = "canvas_inc_primary",
         onDec = { onUpdateInput { cur -> cur.copy(haunchWidthIn = (cur.haunchWidthIn - 2.0).coerceIn(8.0, 36.0)) } },
         onInc = { onUpdateInput { cur -> cur.copy(haunchWidthIn = (cur.haunchWidthIn + 2.0).coerceIn(8.0, 36.0)) } },
     )
     StepperChip(
-        label = "Depth ${FeetInchParser.formatDecimal(input.haunchDepthIn, 0)}\"",
+        label = stringResource(R.string.stepper_depth_fmt, FeetInchParser.formatDecimal(input.haunchDepthIn, 0)),
         decTag = "canvas_dec_secondary",
         incTag = "canvas_inc_secondary",
         onDec = { onUpdateInput { cur -> cur.copy(haunchDepthIn = (cur.haunchDepthIn - 2.0).coerceIn(8.0, 48.0)) } },
@@ -228,7 +240,7 @@ private fun SlabSteppers(
     onUpdateInput: ((SlabElementInput) -> SlabElementInput) -> Unit,
 ) {
     StepperChip(
-        label = "Slab ${FeetInchParser.formatDecimal(input.thicknessIn, 1)}\"",
+        label = stringResource(R.string.stepper_slab_fmt, FeetInchParser.formatDecimal(input.thicknessIn, 1)),
         decTag = "canvas_dec_primary",
         incTag = "canvas_inc_primary",
         onDec = { onUpdateInput { cur -> cur.copy(thicknessIn = (cur.thicknessIn - 0.5).coerceIn(3.5, 14.0)) } },
@@ -236,7 +248,7 @@ private fun SlabSteppers(
     )
     if (input.shape == PourShape.MONOLITHIC_SLAB) {
         StepperChip(
-            label = "Haunch ${FeetInchParser.formatDecimal(input.haunchWidthIn, 0)}\"",
+            label = stringResource(R.string.stepper_haunch_fmt, FeetInchParser.formatDecimal(input.haunchWidthIn, 0)),
             decTag = "canvas_dec_secondary",
             incTag = "canvas_inc_secondary",
             onDec = {
@@ -261,9 +273,13 @@ private fun SlabSteppers(
     ) {
         val label =
             if (input.includeRebar) {
-                "${input.rebarSize.code.take(2)} @ ${input.rebarSpacing.label}"
+                stringResource(
+                    R.string.canvas_rebar_oc_fmt,
+                    input.rebarSize.code.take(2),
+                    input.rebarSpacing.label,
+                )
             } else {
-                "Rebar Off"
+                stringResource(R.string.canvas_rebar_off)
             }
         Text(text = label, style = MaterialTheme.typography.labelMedium)
     }

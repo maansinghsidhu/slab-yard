@@ -40,9 +40,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import com.northfield.slabyard.R
 import com.northfield.slabyard.domain.engine.FeetInchParser
 import com.northfield.slabyard.domain.model.PourLedgerEntry
 import com.northfield.slabyard.ui.SlabYardUiState
@@ -92,9 +94,9 @@ fun BidLedgerScreen(
                     modifier = Modifier.fillMaxWidth().border(1.dp, colors.outlineVariant, MaterialTheme.shapes.medium),
                 ) {
                     Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("No pours saved to this job yet", style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.ledger_empty_title), style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "Tap 'Save Pour' on Takeoff to log slabs, haunches, or footings here.",
+                            stringResource(R.string.ledger_empty_subtitle),
                             style = MaterialTheme.typography.bodyMedium,
                             color = colors.onSurfaceVariant,
                         )
@@ -157,13 +159,13 @@ private fun ActiveJobSummaryCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("ACTIVE JOB LEDGER", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.section_active_job_ledger), style = MaterialTheme.typography.labelLarge)
                 FilledTonalButton(
                     onClick = onShowNewProject,
                     modifier = Modifier.heightIn(min = 48.dp).testTag("new_project_button"),
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null)
-                    Text(" New Job")
+                    Text(" ${stringResource(R.string.action_new_job)}")
                 }
             }
             FlowRow(
@@ -181,16 +183,20 @@ private fun ActiveJobSummaryCard(
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Column {
-                    Text("Total Order", style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
                     Text(
-                        "${FeetInchParser.formatDecimal(totalYards)} yd³",
+                        stringResource(R.string.ledger_total_order),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = colors.onSurfaceVariant,
+                    )
+                    Text(
+                        stringResource(R.string.banner_order_yards_fmt, FeetInchParser.formatDecimal(totalYards)),
                         style = TabularMetricLarge,
                         color = colors.primary,
                     )
                 }
                 Column(horizontalAlignment = Alignment.End) {
                     Text(
-                        "Rebar & Material",
+                        stringResource(R.string.ledger_rebar_material),
                         style = MaterialTheme.typography.labelSmall,
                         color = colors.onSurfaceVariant,
                     )
@@ -210,20 +216,26 @@ private fun ActiveJobSummaryCard(
                     modifier = Modifier.heightIn(min = 48.dp).testTag("generate_pdf_bid_button"),
                 ) {
                     Icon(Icons.Default.PictureAsPdf, contentDescription = null)
-                    Text(if (state.entitlement.isPro) " Export PDF Bid" else " PDF Bid (Pro)")
+                    val pdfLabel =
+                        if (state.entitlement.isPro) {
+                            stringResource(R.string.ledger_export_pdf_bid)
+                        } else {
+                            stringResource(R.string.ledger_pdf_bid_pro)
+                        }
+                    Text(" $pdfLabel")
                 }
                 FilledTonalButton(
                     onClick = onExportCsv,
                     modifier = Modifier.heightIn(min = 48.dp).testTag("export_csv_button"),
                 ) {
                     Icon(Icons.Default.Share, contentDescription = null)
-                    Text(" CSV")
+                    Text(" ${stringResource(R.string.ledger_export_csv)}")
                 }
                 OutlinedButton(
                     onClick = onExportBackupJson,
                     modifier = Modifier.heightIn(min = 48.dp).testTag("export_json_button"),
                 ) {
-                    Text("JSON Backup")
+                    Text(stringResource(R.string.ledger_export_json))
                 }
             }
         }
@@ -262,19 +274,27 @@ private fun LedgerEntryCard(
                     )
                 }
                 IconButton(onClick = onRequestDelete, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Icon(Icons.Default.DeleteOutline, contentDescription = "Delete pour entry")
+                    Icon(
+                        Icons.Default.DeleteOutline,
+                        contentDescription = stringResource(R.string.cd_delete_pour_entry),
+                    )
                 }
             }
             val costStr = FeetInchParser.formatDecimal(entry.result.estimatedConcreteCostUsd)
             Text(
                 text =
-                    "${entry.result.truckSplits.size} trucks • ${entry.result.bags80Lb}x 80lb bags • " +
-                        "${entry.result.rebar.stock20FtBars}x 20ft rebar • $$costStr",
+                    stringResource(
+                        R.string.ledger_entry_stats_fmt,
+                        entry.result.truckSplits.size,
+                        entry.result.bags80Lb,
+                        entry.result.rebar.stock20FtBars,
+                        costStr,
+                    ),
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
             )
             OutlinedButton(onClick = onLoadEntry, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text("Load into Calculator")
+                Text(stringResource(R.string.action_load_calculator))
             }
         }
     }
@@ -291,7 +311,7 @@ private fun NewProjectDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("New Concrete Job Site") },
+        title = { Text(stringResource(R.string.dialog_new_project_title)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -300,19 +320,19 @@ private fun NewProjectDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Job Name") },
+                    label = { Text(stringResource(R.string.label_job_name)) },
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = client,
                     onValueChange = { client = it },
-                    label = { Text("Client Name") },
+                    label = { Text(stringResource(R.string.label_client_name)) },
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = address,
                     onValueChange = { address = it },
-                    label = { Text("Site Address") },
+                    label = { Text(stringResource(R.string.label_site_address)) },
                     singleLine = true,
                 )
             }
@@ -324,9 +344,11 @@ private fun NewProjectDialog(
                     onDismiss()
                 },
                 enabled = name.isNotBlank(),
-            ) { Text("Create") }
+            ) { Text(stringResource(R.string.action_create)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+        },
     )
 }
 
@@ -339,9 +361,13 @@ private fun DeleteEntryDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = { Text("Delete Pour Entry?") },
-        text = { Text("Remove '${entry.input.name}' from the project bid ledger?") },
-        confirmButton = { Button(onClick = onConfirmDelete) { Text("Delete") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Keep") } },
+        title = { Text(stringResource(R.string.dialog_delete_title)) },
+        text = { Text(stringResource(R.string.dialog_delete_message_fmt, entry.input.name)) },
+        confirmButton = {
+            Button(onClick = onConfirmDelete) { Text(stringResource(R.string.action_delete)) }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_keep)) }
+        },
     )
 }

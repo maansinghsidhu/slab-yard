@@ -83,14 +83,21 @@ object PourTimerNotificationHelper {
         val notification =
             NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_shortcut_slab)
-                .setContentTitle("Pour Timer: $jobName ($orderYd3 yd³)")
-                .setContentText("Truck $truckIndex of $totalTrucks • ${minutesLeft}m workability window")
+                .setContentTitle(context.getString(R.string.notify_pour_timer_title_fmt, jobName, orderYd3))
+                .setContentText(
+                    context.getString(
+                        R.string.notify_pour_timer_text_fmt,
+                        truckIndex,
+                        totalTrucks,
+                        minutesLeft,
+                    ),
+                )
                 .setOnlyAlertOnce(true)
                 .setOngoing(true)
                 .setContentIntent(openIntent)
-                .addAction(0, "+15m Check", add15Intent)
-                .addAction(0, "Next Truck", nextTruckIntent)
-                .addAction(0, "Finish", completeIntent)
+                .addAction(0, context.getString(R.string.notify_action_add_15m), add15Intent)
+                .addAction(0, context.getString(R.string.notify_action_next_truck), nextTruckIntent)
+                .addAction(0, context.getString(R.string.notify_action_finish), completeIntent)
                 .build()
 
         try {

@@ -27,6 +27,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.northfield.slabyard.MainActivity
+import com.northfield.slabyard.R
 import com.northfield.slabyard.data.local.SlabYardPreferencesDataStore
 import com.northfield.slabyard.domain.engine.ConcreteMathEngine
 import com.northfield.slabyard.domain.engine.FeetInchParser
@@ -43,6 +44,7 @@ class SlabYardGlanceWidget : GlanceAppWidget() {
         provideContent {
             GlanceTheme {
                 WidgetContent(
+                    context = context,
                     jobName = input.name.ifBlank { input.shape.label },
                     orderYards = FeetInchParser.formatDecimal(result.orderCubicYards),
                     truckCount = result.truckSplits.size,
@@ -60,6 +62,7 @@ class SlabYardGlanceWidget : GlanceAppWidget() {
 
     @Composable
     private fun WidgetContent(
+        context: Context,
         jobName: String,
         orderYards: String,
         truckCount: Int,
@@ -77,7 +80,7 @@ class SlabYardGlanceWidget : GlanceAppWidget() {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "SLABYARD • $jobName",
+                text = context.getString(R.string.widget_header_fmt, jobName),
                 style =
                     TextStyle(
                         color = GlanceTheme.colors.onSurfaceVariant,
@@ -92,7 +95,7 @@ class SlabYardGlanceWidget : GlanceAppWidget() {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "$orderYards yd³",
+                    text = context.getString(R.string.banner_order_yards_fmt, orderYards),
                     style =
                         TextStyle(
                             color = GlanceTheme.colors.primary,
@@ -102,7 +105,7 @@ class SlabYardGlanceWidget : GlanceAppWidget() {
                 )
                 Spacer(modifier = GlanceModifier.defaultWeight())
                 Text(
-                    text = "$truckCount trucks",
+                    text = context.getString(R.string.widget_trucks_fmt, truckCount),
                     style =
                         TextStyle(
                             color = GlanceTheme.colors.onSurface,
@@ -113,7 +116,7 @@ class SlabYardGlanceWidget : GlanceAppWidget() {
             }
             Spacer(modifier = GlanceModifier.height(4.dp))
             Text(
-                text = "+$wastePercent% waste • $bags80 x 80lb • Tap: Pour Timer",
+                text = context.getString(R.string.widget_footer_fmt, wastePercent, bags80),
                 style =
                     TextStyle(
                         color = GlanceTheme.colors.onSurfaceVariant,
