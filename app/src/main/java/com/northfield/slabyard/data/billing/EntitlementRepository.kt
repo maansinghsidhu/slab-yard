@@ -217,7 +217,6 @@ class PlayBillingEntitlementRepository(
     }
 
     override suspend fun setDebugPreviewPro(enabled: Boolean) {
-        preferencesDataStore.setDebugPreviewPro(enabled)
         _state.update { current ->
             current.copy(
                 isDebugPreviewPro = enabled,
@@ -235,6 +234,7 @@ class PlayBillingEntitlementRepository(
                     },
             )
         }
+        preferencesDataStore.setDebugPreviewPro(enabled)
     }
 
     override fun clearStatusMessage() {

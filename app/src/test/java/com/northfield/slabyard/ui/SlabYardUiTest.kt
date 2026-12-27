@@ -3,6 +3,7 @@ package com.northfield.slabyard.ui
 import android.app.Application
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -52,6 +53,9 @@ class SlabYardUiTest {
         composeRule.onNodeWithTag("pro_upgrade_sheet").assertIsDisplayed()
         composeRule.onNodeWithTag("debug_pro_preview_toggle").performScrollTo().performClick()
         composeRule.onNodeWithText("Close").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("PRO ACTIVE").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithText("PRO ACTIVE").assertIsDisplayed()
     }
 }

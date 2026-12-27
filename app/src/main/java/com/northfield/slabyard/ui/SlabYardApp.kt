@@ -13,10 +13,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Architecture
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Factory
-import androidx.compose.material.icons.filled.ReceiptLong
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -157,7 +157,7 @@ private fun SlabYardBottomNav(
             val icon =
                 when (tab) {
                     AppTab.TAKEOFF -> Icons.Default.Architecture
-                    AppTab.LEDGER -> Icons.Default.ReceiptLong
+                    AppTab.LEDGER -> Icons.AutoMirrored.Filled.ReceiptLong
                     AppTab.MIX_AI -> Icons.Default.Factory
                     AppTab.SYNC_PRO -> Icons.Default.CloudSync
                 }
