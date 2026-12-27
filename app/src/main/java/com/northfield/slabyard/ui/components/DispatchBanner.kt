@@ -25,8 +25,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.northfield.slabyard.R
 import com.northfield.slabyard.domain.engine.FeetInchParser
 import com.northfield.slabyard.domain.model.PourCalculationResult
 import com.northfield.slabyard.domain.model.SlabElementInput
@@ -99,7 +101,11 @@ private fun DispatchBannerHeader(
         }
         Column(horizontalAlignment = Alignment.End) {
             Text(
-                text = "${FeetInchParser.formatDecimal(result.orderCubicYards)} yd³",
+                text =
+                    stringResource(
+                        R.string.banner_order_yards_fmt,
+                        FeetInchParser.formatDecimal(result.orderCubicYards),
+                    ),
                 style = TabularMetricLarge,
                 color = colors.primary,
                 modifier = Modifier.testTag("order_yards_value"),
@@ -107,7 +113,7 @@ private fun DispatchBannerHeader(
             val netText = FeetInchParser.formatDecimal(result.netCubicYards)
             val wasteText = FeetInchParser.formatDecimal(input.wastePercent, 0)
             Text(
-                text = "Net $netText + $wasteText%",
+                text = stringResource(R.string.banner_net_waste_fmt, netText, wasteText),
                 style = MaterialTheme.typography.labelSmall,
                 color = colors.onSurfaceVariant,
             )
@@ -132,10 +138,15 @@ private fun TruckAndBagChipsRow(result: PourCalculationResult) {
                 shape = MaterialTheme.shapes.extraSmall,
                 modifier = Modifier.border(1.dp, borderColor, MaterialTheme.shapes.extraSmall),
             ) {
+                val shortSuffix =
+                    if (split.isShortLoad) stringResource(R.string.banner_short_load_suffix) else ""
                 Text(
                     text =
-                        "T${split.truckNumber}: ${FeetInchParser.formatDecimal(split.cubicYards)} yd³" +
-                            if (split.isShortLoad) " (SHORT)" else "",
+                        "T${split.truckNumber}: " +
+                            stringResource(
+                                R.string.banner_order_yards_fmt,
+                                FeetInchParser.formatDecimal(split.cubicYards),
+                            ) + shortSuffix,
                     style = MaterialTheme.typography.labelMedium,
                     color = colors.onSurface,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -144,7 +155,7 @@ private fun TruckAndBagChipsRow(result: PourCalculationResult) {
         }
         Surface(color = colors.surfaceContainerHigh, shape = MaterialTheme.shapes.extraSmall) {
             Text(
-                text = "${result.bags80Lb}×80lb | ${result.bags60Lb}×60lb",
+                text = stringResource(R.string.banner_bag_equiv_fmt, result.bags80Lb, result.bags60Lb),
                 style = MaterialTheme.typography.labelMedium,
                 color = colors.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp).testTag("bag_equiv_text"),
@@ -179,14 +190,14 @@ private fun DispatchActionsRow(
             modifier = Modifier.heightIn(min = 48.dp).testTag("save_to_ledger_button"),
         ) {
             Icon(Icons.Default.BookmarkAdd, contentDescription = null)
-            Text(" Save Pour", style = MaterialTheme.typography.labelLarge)
+            Text(" ${stringResource(R.string.action_save_pour)}", style = MaterialTheme.typography.labelLarge)
         }
         FilledTonalButton(
             onClick = onShareDispatch,
             modifier = Modifier.heightIn(min = 48.dp).testTag("share_dispatch_button"),
         ) {
             Icon(Icons.Default.Share, contentDescription = null)
-            Text(" Dispatch", style = MaterialTheme.typography.labelLarge)
+            Text(" ${stringResource(R.string.action_share_dispatch)}", style = MaterialTheme.typography.labelLarge)
         }
         OutlinedButton(
             onClick = onTogglePourTimer,
@@ -197,9 +208,9 @@ private fun DispatchActionsRow(
                 if (timerRemainingSeconds > 0) {
                     val mins = timerRemainingSeconds / 60
                     val secs = timerRemainingSeconds % 60
-                    " ${mins}m ${secs}s (Stop)"
+                    " ${stringResource(R.string.pour_timer_stop_fmt, mins, secs)}"
                 } else {
-                    " Pour Timer"
+                    " ${stringResource(R.string.action_pour_timer)}"
                 }
             Text(timerText, style = MaterialTheme.typography.labelMedium)
         }

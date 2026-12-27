@@ -25,9 +25,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import com.northfield.slabyard.R
 import com.northfield.slabyard.data.billing.EntitlementState
 import com.northfield.slabyard.domain.model.ProPlanTier
 
@@ -60,11 +62,9 @@ fun ProUpgradeSheet(
                     .testTag("pro_upgrade_sheet"),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("SLABYARD PRO CONTRACTOR SUITE", style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.paywall_title), style = MaterialTheme.typography.headlineSmall)
             Text(
-                text =
-                    "Core slab, footing, Sonotube, and rebar math stays 100% free & offline forever. " +
-                        "Upgrade for PDF bids, Gemini 2.5 Flash sketch takeoff, and cloud sync.",
+                text = stringResource(R.string.paywall_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.onSurfaceVariant,
             )
@@ -78,7 +78,7 @@ fun ProUpgradeSheet(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
-                        text = "Payment pending verification in Google Play. Pro unlocks automatically once cleared.",
+                        text = stringResource(R.string.paywall_pending_notice),
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.onPrimaryContainer,
                         modifier = Modifier.padding(10.dp),
@@ -99,7 +99,7 @@ fun ProUpgradeSheet(
                 onClick = onRestorePurchases,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("restore_purchases_button"),
             ) {
-                Text("Restore Google Play Purchases")
+                Text(stringResource(R.string.paywall_restore_purchases))
             }
 
             OfflinePreviewToggleCard(
@@ -111,7 +111,7 @@ fun ProUpgradeSheet(
                 onClick = onDismiss,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) {
-                Text("Close")
+                Text(stringResource(R.string.paywall_close))
             }
         }
     }
@@ -121,10 +121,10 @@ fun ProUpgradeSheet(
 private fun ProFeaturesBullets() {
     val features =
         listOf(
-            "AI Sketch & Batch Ticket Takeoff (Gemini 2.5 Flash via Photo Picker)",
-            "Client-Ready Branded PDF Pour Bid & Pump/Finish Schedule",
-            "Multi-Device Crew Cloud Sync (Identity Platform + Firestore)",
-            "Unlimited Custom Ready-Mix Plant PSI & Short-Load Presets",
+            stringResource(R.string.paywall_feature_ai),
+            stringResource(R.string.paywall_feature_pdf),
+            stringResource(R.string.paywall_feature_sync),
+            stringResource(R.string.paywall_feature_presets),
         )
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         features.forEach { line -> Text("• $line", style = MaterialTheme.typography.bodyMedium) }
@@ -158,7 +158,12 @@ private fun ProTierOptionRow(
         ) {
             Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                 Text(
-                    text = if (isBestValue) "${tier.displayName} (BEST VALUE)" else tier.displayName,
+                    text =
+                        if (isBestValue) {
+                            stringResource(R.string.paywall_tier_best_value_fmt, tier.displayName)
+                        } else {
+                            tier.displayName
+                        },
                     style = MaterialTheme.typography.titleSmall,
                     color = if (isBestValue) colors.onPrimaryContainer else colors.onSurface,
                 )
@@ -172,7 +177,7 @@ private fun ProTierOptionRow(
                 onClick = onSelect,
                 modifier = Modifier.heightIn(min = 48.dp).testTag("buy_${tier.productId}"),
             ) {
-                Text("Select")
+                Text(stringResource(R.string.paywall_select))
             }
         }
     }
@@ -195,9 +200,9 @@ private fun OfflinePreviewToggleCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                Text("Offline Pro Preview (QA / Test)", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.offline_pro_preview_title), style = MaterialTheme.typography.titleSmall)
                 Text(
-                    "Test PDF Bid, AI Takeoff & Cloud Sync UI offline without Play Store billing.",
+                    stringResource(R.string.paywall_offline_preview_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.onSurfaceVariant,
                 )

@@ -26,9 +26,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import com.northfield.slabyard.R
 import com.northfield.slabyard.domain.engine.FeetInchParser
 import com.northfield.slabyard.ui.theme.TabularMetricLarge
 
@@ -80,7 +82,7 @@ fun FeetInchFractionKeypadSheet(
             KeypadGrid(onKeyPress = { key -> buffer = applyKeyToBuffer(buffer, key) })
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.keypad_cancel))
                 }
                 Button(
                     onClick = {
@@ -92,7 +94,7 @@ fun FeetInchFractionKeypadSheet(
                     enabled = parsed != null,
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("keypad_apply_button"),
                 ) {
-                    Text("Apply")
+                    Text(stringResource(R.string.keypad_apply))
                 }
             }
         }
@@ -121,14 +123,14 @@ private fun KeypadDisplayBox(
         val previewText =
             if (parsed != null) {
                 if (isInchesMode) {
-                    "= ${FeetInchParser.formatDecimal(parsed, 2)} in"
+                    stringResource(R.string.keypad_preview_in_fmt, FeetInchParser.formatDecimal(parsed, 2))
                 } else {
                     val dec = FeetInchParser.formatDecimal(parsed, 2)
                     val frac = FeetInchParser.formatFeetInches(parsed)
-                    "= $dec ft ($frac)"
+                    stringResource(R.string.keypad_preview_ft_fmt, dec, frac)
                 }
             } else {
-                "Enter decimal or feet-inch fraction (e.g. 24' 6-1/2\")"
+                stringResource(R.string.keypad_hint)
             }
         val previewColor =
             if (parsed != null) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error

@@ -34,8 +34,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.northfield.slabyard.BuildConfig
+import com.northfield.slabyard.R
 import com.northfield.slabyard.ui.SlabYardUiState
 
 @Composable
@@ -103,9 +105,9 @@ private fun ProBillingCard(
         modifier = Modifier.fillMaxWidth().border(1.dp, colors.outlineVariant, MaterialTheme.shapes.medium),
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("SLABYARD PRO & GOOGLE PLAY BILLING", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.section_pro_billing), style = MaterialTheme.typography.labelLarge)
             Text(
-                text = "Active Plan: ${state.entitlement.activePlanLabel}",
+                text = stringResource(R.string.label_active_plan_fmt, state.entitlement.activePlanLabel),
                 style = MaterialTheme.typography.titleMedium,
                 color = if (state.entitlement.isPro) colors.primary else colors.onSurface,
                 modifier = Modifier.testTag("active_plan_label"),
@@ -118,10 +120,16 @@ private fun ProBillingCard(
                     onClick = onOpenPaywall,
                     modifier = Modifier.heightIn(min = 48.dp).testTag("open_paywall_button"),
                 ) {
-                    Text(if (state.entitlement.isPro) "Manage Pro Plans" else "Upgrade to Pro")
+                    Text(
+                        if (state.entitlement.isPro) {
+                            stringResource(R.string.action_manage_pro)
+                        } else {
+                            stringResource(R.string.action_upgrade_pro)
+                        },
+                    )
                 }
                 OutlinedButton(onClick = onRestorePurchases, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text("Restore Purchases")
+                    Text(stringResource(R.string.action_restore_purchases))
                 }
             }
             Row(
@@ -130,9 +138,12 @@ private fun ProBillingCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                    Text("Offline Pro Preview (QA / Test)", style = MaterialTheme.typography.titleSmall)
                     Text(
-                        "Unlock Pro PDF & AI previews offline for verification.",
+                        stringResource(R.string.offline_pro_preview_title),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    Text(
+                        stringResource(R.string.settings_offline_preview_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.onSurfaceVariant,
                     )
@@ -164,14 +175,17 @@ private fun CrewCloudSyncCard(
         modifier = Modifier.fillMaxWidth().border(1.dp, colors.outlineVariant, MaterialTheme.shapes.medium),
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("CREW CLOUD SYNC (OPTIONAL)", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.section_crew_sync), style = MaterialTheme.typography.labelLarge)
             Text(
                 text =
                     if (state.cloudSync.signedInEmail != null) {
-                        "Signed in: ${state.cloudSync.signedInEmail} (Tenant ${BuildConfig.FIREBASE_TENANT_ID})"
+                        stringResource(
+                            R.string.sync_signed_in_fmt,
+                            state.cloudSync.signedInEmail,
+                            BuildConfig.FIREBASE_TENANT_ID,
+                        )
                     } else {
-                        "Offline-first local mode. Optional Google Sign-In syncs projects " +
-                            "to Firestore (${BuildConfig.FIRESTORE_DATABASE_ID})."
+                        stringResource(R.string.sync_offline_desc_fmt, BuildConfig.FIRESTORE_DATABASE_ID)
                     },
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.onSurfaceVariant,
@@ -188,20 +202,20 @@ private fun CrewCloudSyncCard(
                         onClick = { if (activity != null) onSignInWithGoogle(activity) },
                         enabled = !state.cloudSync.isBusy,
                         modifier = Modifier.heightIn(min = 48.dp).testTag("google_signin_button"),
-                    ) { Text("Sign in with Google") }
+                    ) { Text(stringResource(R.string.action_sign_in_google)) }
                 } else {
                     FilledTonalButton(
                         onClick = onSyncNow,
                         enabled = !state.cloudSync.isBusy,
                         modifier = Modifier.heightIn(min = 48.dp),
-                    ) { Text("Push Backup") }
+                    ) { Text(stringResource(R.string.action_push_backup)) }
                     OutlinedButton(
                         onClick = onRestoreFromCloud,
                         enabled = !state.cloudSync.isBusy,
                         modifier = Modifier.heightIn(min = 48.dp),
-                    ) { Text("Pull Backup") }
+                    ) { Text(stringResource(R.string.action_pull_backup)) }
                     OutlinedButton(onClick = onSignOut, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text("Sign Out")
+                        Text(stringResource(R.string.action_sign_out))
                     }
                 }
             }
@@ -227,25 +241,25 @@ private fun LetterheadCard(
         modifier = Modifier.fillMaxWidth().border(1.dp, colors.outlineVariant, MaterialTheme.shapes.medium),
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("PDF BID LETTERHEAD & TERMS", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.section_pdf_letterhead), style = MaterialTheme.typography.labelLarge)
             OutlinedTextField(
                 value = companyName,
                 onValueChange = { companyName = it },
-                label = { Text("Company Name") },
+                label = { Text(stringResource(R.string.label_company_name)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedTextField(
                 value = companyLicense,
                 onValueChange = { companyLicense = it },
-                label = { Text("Contractor License / Phone") },
+                label = { Text(stringResource(R.string.label_license_phone)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedTextField(
                 value = bidTerms,
                 onValueChange = { bidTerms = it },
-                label = { Text("Pump, Finish & Bid Terms") },
+                label = { Text(stringResource(R.string.label_bid_terms)) },
                 minLines = 2,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -253,7 +267,7 @@ private fun LetterheadCard(
                 onClick = { onSaveLetterhead(companyName, companyLicense, bidTerms) },
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Save Letterhead")
+                Text(stringResource(R.string.action_save_letterhead))
             }
         }
     }
@@ -274,24 +288,24 @@ private fun AppearanceAndPrivacyCard(
         modifier = Modifier.fillMaxWidth().border(1.dp, colors.outlineVariant, MaterialTheme.shapes.medium),
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("APPEARANCE & PRIVACY", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.section_appearance_privacy), style = MaterialTheme.typography.labelLarge)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(
                     selected = state.preferences.darkThemeOverride == null,
                     onClick = { onSetDarkOverride(null) },
-                    label = { Text("System") },
+                    label = { Text(stringResource(R.string.theme_system)) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
                 FilterChip(
                     selected = state.preferences.darkThemeOverride == false,
                     onClick = { onSetDarkOverride(false) },
-                    label = { Text("Sun-Glare Light") },
+                    label = { Text(stringResource(R.string.theme_sun_glare_light)) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
                 FilterChip(
                     selected = state.preferences.darkThemeOverride == true,
                     onClick = { onSetDarkOverride(true) },
-                    label = { Text("Night Pour Dark") },
+                    label = { Text(stringResource(R.string.theme_night_pour_dark)) },
                     modifier = Modifier.heightIn(min = 48.dp),
                 )
             }
@@ -301,7 +315,7 @@ private fun AppearanceAndPrivacyCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "Material You Dynamic Color",
+                    text = stringResource(R.string.label_dynamic_color),
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.weight(1f).padding(end = 8.dp),
                 )
@@ -315,7 +329,7 @@ private fun AppearanceAndPrivacyCard(
                 },
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text("Privacy Policy")
+                Text(stringResource(R.string.action_privacy_policy))
             }
         }
     }
