@@ -162,105 +162,105 @@ private fun CanvasSteppersRow(
     input: SlabElementInput,
     onUpdateInput: ((SlabElementInput) -> SlabElementInput) -> Unit,
 ) {
-    val isSonotube = input.shape == PourShape.SONOTUBE_PIER
-    val isStrip = input.shape == PourShape.STRIP_FOOTING
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        when {
-            isSonotube -> {
-                StepperChip(
-                    label = "Dia ${FeetInchParser.formatDecimal(input.pierDiameterIn, 0)}\"",
-                    decTag = "canvas_dec_primary",
-                    incTag = "canvas_inc_primary",
-                    onDec = {
-                        onUpdateInput { cur ->
-                            cur.copy(pierDiameterIn = (cur.pierDiameterIn - 2.0).coerceIn(8.0, 36.0))
-                        }
-                    },
-                    onInc = {
-                        onUpdateInput { cur ->
-                            cur.copy(pierDiameterIn = (cur.pierDiameterIn + 2.0).coerceIn(8.0, 36.0))
-                        }
-                    },
-                )
-                StepperChip(
-                    label = "Depth ${FeetInchParser.formatDecimal(input.pierDepthIn, 0)}\"",
-                    decTag = "canvas_dec_secondary",
-                    incTag = "canvas_inc_secondary",
-                    onDec = { onUpdateInput { it.copy(pierDepthIn = (it.pierDepthIn - 6.0).coerceIn(18.0, 120.0)) } },
-                    onInc = { onUpdateInput { it.copy(pierDepthIn = (it.pierDepthIn + 6.0).coerceIn(18.0, 120.0)) } },
-                )
-            }
-            isStrip -> {
-                StepperChip(
-                    label = "Width ${FeetInchParser.formatDecimal(input.haunchWidthIn, 0)}\"",
-                    decTag = "canvas_dec_primary",
-                    incTag = "canvas_inc_primary",
-                    onDec = {
-                        onUpdateInput { cur ->
-                            cur.copy(haunchWidthIn = (cur.haunchWidthIn - 2.0).coerceIn(8.0, 36.0))
-                        }
-                    },
-                    onInc = {
-                        onUpdateInput { cur ->
-                            cur.copy(haunchWidthIn = (cur.haunchWidthIn + 2.0).coerceIn(8.0, 36.0))
-                        }
-                    },
-                )
-                StepperChip(
-                    label = "Depth ${FeetInchParser.formatDecimal(input.haunchDepthIn, 0)}\"",
-                    decTag = "canvas_dec_secondary",
-                    incTag = "canvas_inc_secondary",
-                    onDec = { onUpdateInput { it.copy(haunchDepthIn = (it.haunchDepthIn - 2.0).coerceIn(8.0, 48.0)) } },
-                    onInc = { onUpdateInput { it.copy(haunchDepthIn = (it.haunchDepthIn + 2.0).coerceIn(8.0, 48.0)) } },
-                )
-            }
-            else -> {
-                StepperChip(
-                    label = "Slab ${FeetInchParser.formatDecimal(input.thicknessIn, 1)}\"",
-                    decTag = "canvas_dec_primary",
-                    incTag = "canvas_inc_primary",
-                    onDec = { onUpdateInput { it.copy(thicknessIn = (it.thicknessIn - 0.5).coerceIn(3.5, 14.0)) } },
-                    onInc = { onUpdateInput { it.copy(thicknessIn = (it.thicknessIn + 0.5).coerceIn(3.5, 14.0)) } },
-                )
-                if (input.shape == PourShape.MONOLITHIC_SLAB) {
-                    StepperChip(
-                        label = "Haunch ${FeetInchParser.formatDecimal(input.haunchWidthIn, 0)}\"",
-                        decTag = "canvas_dec_secondary",
-                        incTag = "canvas_inc_secondary",
-                        onDec = {
-                            onUpdateInput { cur ->
-                                cur.copy(haunchWidthIn = (cur.haunchWidthIn - 2.0).coerceIn(10.0, 30.0))
-                            }
-                        },
-                        onInc = {
-                            onUpdateInput { cur ->
-                                cur.copy(haunchWidthIn = (cur.haunchWidthIn + 2.0).coerceIn(10.0, 30.0))
-                            }
-                        },
-                    )
-                }
-                FilledTonalButton(
-                    onClick = {
-                        val entries = RebarSpacing.entries
-                        val next = entries[(entries.indexOf(input.rebarSpacing) + 1) % entries.size]
-                        onUpdateInput { it.copy(rebarSpacing = next) }
-                    },
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("canvas_cycle_rebar_oc"),
-                ) {
-                    val label =
-                        if (input.includeRebar) {
-                            "${input.rebarSize.code.take(2)} @ ${input.rebarSpacing.label}"
-                        } else {
-                            "Rebar Off"
-                        }
-                    Text(text = label, style = MaterialTheme.typography.labelMedium)
-                }
-            }
+        when (input.shape) {
+            PourShape.SONOTUBE_PIER -> SonotubeSteppers(input, onUpdateInput)
+            PourShape.STRIP_FOOTING -> StripFootingSteppers(input, onUpdateInput)
+            else -> SlabSteppers(input, onUpdateInput)
         }
+    }
+}
+
+@Composable
+private fun SonotubeSteppers(
+    input: SlabElementInput,
+    onUpdateInput: ((SlabElementInput) -> SlabElementInput) -> Unit,
+) {
+    StepperChip(
+        label = "Dia ${FeetInchParser.formatDecimal(input.pierDiameterIn, 0)}\"",
+        decTag = "canvas_dec_primary",
+        incTag = "canvas_inc_primary",
+        onDec = { onUpdateInput { cur -> cur.copy(pierDiameterIn = (cur.pierDiameterIn - 2.0).coerceIn(8.0, 36.0)) } },
+        onInc = { onUpdateInput { cur -> cur.copy(pierDiameterIn = (cur.pierDiameterIn + 2.0).coerceIn(8.0, 36.0)) } },
+    )
+    StepperChip(
+        label = "Depth ${FeetInchParser.formatDecimal(input.pierDepthIn, 0)}\"",
+        decTag = "canvas_dec_secondary",
+        incTag = "canvas_inc_secondary",
+        onDec = { onUpdateInput { cur -> cur.copy(pierDepthIn = (cur.pierDepthIn - 6.0).coerceIn(18.0, 120.0)) } },
+        onInc = { onUpdateInput { cur -> cur.copy(pierDepthIn = (cur.pierDepthIn + 6.0).coerceIn(18.0, 120.0)) } },
+    )
+}
+
+@Composable
+private fun StripFootingSteppers(
+    input: SlabElementInput,
+    onUpdateInput: ((SlabElementInput) -> SlabElementInput) -> Unit,
+) {
+    StepperChip(
+        label = "Width ${FeetInchParser.formatDecimal(input.haunchWidthIn, 0)}\"",
+        decTag = "canvas_dec_primary",
+        incTag = "canvas_inc_primary",
+        onDec = { onUpdateInput { cur -> cur.copy(haunchWidthIn = (cur.haunchWidthIn - 2.0).coerceIn(8.0, 36.0)) } },
+        onInc = { onUpdateInput { cur -> cur.copy(haunchWidthIn = (cur.haunchWidthIn + 2.0).coerceIn(8.0, 36.0)) } },
+    )
+    StepperChip(
+        label = "Depth ${FeetInchParser.formatDecimal(input.haunchDepthIn, 0)}\"",
+        decTag = "canvas_dec_secondary",
+        incTag = "canvas_inc_secondary",
+        onDec = { onUpdateInput { cur -> cur.copy(haunchDepthIn = (cur.haunchDepthIn - 2.0).coerceIn(8.0, 48.0)) } },
+        onInc = { onUpdateInput { cur -> cur.copy(haunchDepthIn = (cur.haunchDepthIn + 2.0).coerceIn(8.0, 48.0)) } },
+    )
+}
+
+@Composable
+private fun SlabSteppers(
+    input: SlabElementInput,
+    onUpdateInput: ((SlabElementInput) -> SlabElementInput) -> Unit,
+) {
+    StepperChip(
+        label = "Slab ${FeetInchParser.formatDecimal(input.thicknessIn, 1)}\"",
+        decTag = "canvas_dec_primary",
+        incTag = "canvas_inc_primary",
+        onDec = { onUpdateInput { cur -> cur.copy(thicknessIn = (cur.thicknessIn - 0.5).coerceIn(3.5, 14.0)) } },
+        onInc = { onUpdateInput { cur -> cur.copy(thicknessIn = (cur.thicknessIn + 0.5).coerceIn(3.5, 14.0)) } },
+    )
+    if (input.shape == PourShape.MONOLITHIC_SLAB) {
+        StepperChip(
+            label = "Haunch ${FeetInchParser.formatDecimal(input.haunchWidthIn, 0)}\"",
+            decTag = "canvas_dec_secondary",
+            incTag = "canvas_inc_secondary",
+            onDec = {
+                onUpdateInput { cur ->
+                    cur.copy(haunchWidthIn = (cur.haunchWidthIn - 2.0).coerceIn(10.0, 30.0))
+                }
+            },
+            onInc = {
+                onUpdateInput { cur ->
+                    cur.copy(haunchWidthIn = (cur.haunchWidthIn + 2.0).coerceIn(10.0, 30.0))
+                }
+            },
+        )
+    }
+    FilledTonalButton(
+        onClick = {
+            val entries = RebarSpacing.entries
+            val next = entries[(entries.indexOf(input.rebarSpacing) + 1) % entries.size]
+            onUpdateInput { it.copy(rebarSpacing = next) }
+        },
+        modifier = Modifier.heightIn(min = 48.dp).testTag("canvas_cycle_rebar_oc"),
+    ) {
+        val label =
+            if (input.includeRebar) {
+                "${input.rebarSize.code.take(2)} @ ${input.rebarSpacing.label}"
+            } else {
+                "Rebar Off"
+            }
+        Text(text = label, style = MaterialTheme.typography.labelMedium)
     }
 }
 
@@ -400,7 +400,10 @@ private fun DrawScope.drawSlabSection(
     )
 
     if (input.includeRebar) {
-        drawSlabRebarOverlay(input, left, right, topY, slabPx, haunchW, haunchD, isMono)
+        drawSlabRebarOverlay(
+            input = input,
+            bounds = SlabDrawBounds(left, right, topY, slabPx, haunchW, haunchD),
+        )
     }
 
     val dimText =
@@ -423,21 +426,24 @@ private fun DrawScope.drawSlabSection(
     drawText(textLayoutResult = measured, topLeft = Offset(left, 10f))
 }
 
+private data class SlabDrawBounds(
+    val left: Float,
+    val right: Float,
+    val topY: Float,
+    val slabPx: Float,
+    val haunchW: Float,
+    val haunchD: Float,
+)
+
 private fun DrawScope.drawSlabRebarOverlay(
     input: SlabElementInput,
-    left: Float,
-    right: Float,
-    topY: Float,
-    slabPx: Float,
-    haunchW: Float,
-    haunchD: Float,
-    isMono: Boolean,
+    bounds: SlabDrawBounds,
 ) {
-    val barY = topY + slabPx * 0.5f
+    val barY = bounds.topY + bounds.slabPx * 0.5f
     drawLine(
         color = BlueprintCobaltAccent,
-        start = Offset(left + 14f, barY),
-        end = Offset(right - 14f, barY),
+        start = Offset(bounds.left + 14f, barY),
+        end = Offset(bounds.right - 14f, barY),
         strokeWidth = 3f,
     )
     val dotCount =
@@ -447,17 +453,25 @@ private fun DrawScope.drawSlabRebarOverlay(
             RebarSpacing.OC_18 -> 6
             RebarSpacing.OC_24 -> 5
         }
-    val span = (right - 28f) - (left + 28f)
+    val span = (bounds.right - 28f) - (bounds.left + 28f)
     for (i in 0 until dotCount) {
-        val cx = left + 28f + (span * i / (dotCount - 1).coerceAtLeast(1))
+        val cx = bounds.left + 28f + (span * i / (dotCount - 1).coerceAtLeast(1))
         drawCircle(color = BlueprintCobaltAccent, radius = 4.5f, center = Offset(cx, barY))
     }
-    if (isMono) {
-        val footY = topY + haunchD - 14f
-        drawCircle(color = BlueprintCobaltAccent, radius = 5.5f, center = Offset(left + 18f, footY))
-        drawCircle(color = BlueprintCobaltAccent, radius = 5.5f, center = Offset(left + haunchW - 14f, footY))
-        drawCircle(color = BlueprintCobaltAccent, radius = 5.5f, center = Offset(right - 18f, footY))
-        drawCircle(color = BlueprintCobaltAccent, radius = 5.5f, center = Offset(right - haunchW + 14f, footY))
+    if (input.shape == PourShape.MONOLITHIC_SLAB) {
+        val footY = bounds.topY + bounds.haunchD - 14f
+        drawCircle(color = BlueprintCobaltAccent, radius = 5.5f, center = Offset(bounds.left + 18f, footY))
+        drawCircle(
+            color = BlueprintCobaltAccent,
+            radius = 5.5f,
+            center = Offset(bounds.left + bounds.haunchW - 14f, footY),
+        )
+        drawCircle(color = BlueprintCobaltAccent, radius = 5.5f, center = Offset(bounds.right - 18f, footY))
+        drawCircle(
+            color = BlueprintCobaltAccent,
+            radius = 5.5f,
+            center = Offset(bounds.right - bounds.haunchW + 14f, footY),
+        )
     }
 }
 

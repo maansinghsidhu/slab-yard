@@ -151,11 +151,10 @@ object ConcreteMathEngine {
                     lengthRuns = longRuns,
                     widthRuns = tieCount,
                     lapSpliceCount = longRuns * splicesPerRun,
-                    lapIn = lapIn,
+                    barSize = input.rebarSize,
                     totalFt = totalFt,
                     intersections = intersections,
                     chairCount = if (runFt > 0.0) ceil(runFt / 4.0).toInt().coerceAtLeast(2) else 0,
-                    lbsPerFoot = input.rebarSize.lbsPerFoot,
                 )
             }
             PourShape.SONOTUBE_PIER -> {
@@ -170,11 +169,10 @@ object ConcreteMathEngine {
                     lengthRuns = count * vertBarsPerPier,
                     widthRuns = count * hoopsPerPier,
                     lapSpliceCount = 0,
-                    lapIn = lapIn,
+                    barSize = input.rebarSize,
                     totalFt = totalFt,
                     intersections = intersections,
                     chairCount = count * 2,
-                    lbsPerFoot = input.rebarSize.lbsPerFoot,
                 )
             }
             else -> computeSlabGridRebar(input, spacingFt, lapFt, lapIn)
@@ -229,11 +227,10 @@ object ConcreteMathEngine {
             lengthRuns = totalLRuns,
             widthRuns = totalWRuns,
             lapSpliceCount = splices,
-            lapIn = lapIn,
+            barSize = input.rebarSize,
             totalFt = totalFt,
             intersections = intersections,
             chairCount = chairs,
-            lbsPerFoot = input.rebarSize.lbsPerFoot,
         )
     }
 
@@ -241,11 +238,10 @@ object ConcreteMathEngine {
         lengthRuns: Int,
         widthRuns: Int,
         lapSpliceCount: Int,
-        lapIn: Int,
+        barSize: RebarBarSize,
         totalFt: Double,
         intersections: Int,
         chairCount: Int,
-        lbsPerFoot: Double,
     ): RebarTakeoffResult {
         val roundedFt = round2(totalFt)
         val stockBars = if (roundedFt > 0.0) ceil(roundedFt / STOCK_BAR_LENGTH_FT).toInt() else 0
@@ -254,10 +250,10 @@ object ConcreteMathEngine {
             lengthWiseRuns = lengthRuns,
             widthWiseRuns = widthRuns,
             lapSpliceCount = lapSpliceCount,
-            lapSpliceInches = lapIn,
+            lapSpliceInches = barSize.astmLapSpliceIn,
             totalLinearFeet = roundedFt,
             stock20FtBars = stockBars,
-            totalWeightLbs = round2(roundedFt * lbsPerFoot),
+            totalWeightLbs = round2(roundedFt * barSize.lbsPerFoot),
             chairCount = chairCount,
             tieWireRolls = wireRolls,
         )

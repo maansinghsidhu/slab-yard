@@ -161,42 +161,52 @@ private fun KeypadHost(
     onDismiss: () -> Unit,
     onUpdateInput: ((SlabElementInput) -> SlabElementInput) -> Unit,
 ) {
-    val initial =
-        when (target) {
-            KeypadTarget.LENGTH -> input.lengthFt
-            KeypadTarget.WIDTH -> input.widthFt
-            KeypadTarget.WING_LENGTH -> input.wingLengthFt
-            KeypadTarget.WING_WIDTH -> input.wingWidthFt
-            KeypadTarget.THICKNESS -> input.thicknessIn
-            KeypadTarget.HAUNCH_WIDTH -> input.haunchWidthIn
-            KeypadTarget.HAUNCH_DEPTH -> input.haunchDepthIn
-            KeypadTarget.PIER_DIAMETER -> input.pierDiameterIn
-            KeypadTarget.PIER_DEPTH -> input.pierDepthIn
-            KeypadTarget.PRICE_PER_YARD -> input.pricePerYardUsd
-        }
+    val initial = initialValueForTarget(target, input)
     FeetInchFractionKeypadSheet(
         fieldTitle = target.title,
         initialFeet = initial,
         isInchesMode = target.isInches,
         onDismiss = onDismiss,
         onApplyValue = { value ->
-            onUpdateInput { cur ->
-                when (target) {
-                    KeypadTarget.LENGTH -> cur.copy(lengthFt = value.coerceIn(0.5, 500.0))
-                    KeypadTarget.WIDTH -> cur.copy(widthFt = value.coerceIn(0.5, 500.0))
-                    KeypadTarget.WING_LENGTH -> cur.copy(wingLengthFt = value.coerceIn(0.5, 500.0))
-                    KeypadTarget.WING_WIDTH -> cur.copy(wingWidthFt = value.coerceIn(0.5, 500.0))
-                    KeypadTarget.THICKNESS -> cur.copy(thicknessIn = value.coerceIn(2.0, 36.0))
-                    KeypadTarget.HAUNCH_WIDTH -> cur.copy(haunchWidthIn = value.coerceIn(6.0, 48.0))
-                    KeypadTarget.HAUNCH_DEPTH -> cur.copy(haunchDepthIn = value.coerceIn(6.0, 72.0))
-                    KeypadTarget.PIER_DIAMETER -> cur.copy(pierDiameterIn = value.coerceIn(6.0, 60.0))
-                    KeypadTarget.PIER_DEPTH -> cur.copy(pierDepthIn = value.coerceIn(12.0, 240.0))
-                    KeypadTarget.PRICE_PER_YARD -> cur.copy(pricePerYardUsd = value.coerceIn(0.0, 1000.0))
-                }
-            }
+            onUpdateInput { cur -> applyValueForTarget(target, cur, value) }
         },
     )
 }
+
+private fun initialValueForTarget(
+    target: KeypadTarget,
+    input: SlabElementInput,
+): Double =
+    when (target) {
+        KeypadTarget.LENGTH -> input.lengthFt
+        KeypadTarget.WIDTH -> input.widthFt
+        KeypadTarget.WING_LENGTH -> input.wingLengthFt
+        KeypadTarget.WING_WIDTH -> input.wingWidthFt
+        KeypadTarget.THICKNESS -> input.thicknessIn
+        KeypadTarget.HAUNCH_WIDTH -> input.haunchWidthIn
+        KeypadTarget.HAUNCH_DEPTH -> input.haunchDepthIn
+        KeypadTarget.PIER_DIAMETER -> input.pierDiameterIn
+        KeypadTarget.PIER_DEPTH -> input.pierDepthIn
+        KeypadTarget.PRICE_PER_YARD -> input.pricePerYardUsd
+    }
+
+private fun applyValueForTarget(
+    target: KeypadTarget,
+    cur: SlabElementInput,
+    value: Double,
+): SlabElementInput =
+    when (target) {
+        KeypadTarget.LENGTH -> cur.copy(lengthFt = value.coerceIn(0.5, 500.0))
+        KeypadTarget.WIDTH -> cur.copy(widthFt = value.coerceIn(0.5, 500.0))
+        KeypadTarget.WING_LENGTH -> cur.copy(wingLengthFt = value.coerceIn(0.5, 500.0))
+        KeypadTarget.WING_WIDTH -> cur.copy(wingWidthFt = value.coerceIn(0.5, 500.0))
+        KeypadTarget.THICKNESS -> cur.copy(thicknessIn = value.coerceIn(2.0, 36.0))
+        KeypadTarget.HAUNCH_WIDTH -> cur.copy(haunchWidthIn = value.coerceIn(6.0, 48.0))
+        KeypadTarget.HAUNCH_DEPTH -> cur.copy(haunchDepthIn = value.coerceIn(6.0, 72.0))
+        KeypadTarget.PIER_DIAMETER -> cur.copy(pierDiameterIn = value.coerceIn(6.0, 60.0))
+        KeypadTarget.PIER_DEPTH -> cur.copy(pierDepthIn = value.coerceIn(12.0, 240.0))
+        KeypadTarget.PRICE_PER_YARD -> cur.copy(pricePerYardUsd = value.coerceIn(0.0, 1000.0))
+    }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -250,100 +260,94 @@ private fun ShapeDimensionFields(
     onOpenKeypad: (KeypadTarget) -> Unit,
 ) {
     when (input.shape) {
-        PourShape.RECTANGULAR_SLAB -> {
-            DimensionTileRow(
-                leftLabel = "Length",
-                leftValue = FeetInchParser.formatFeetInches(input.lengthFt),
-                leftTag = "dim_length_tile",
-                onLeftClick = { onOpenKeypad(KeypadTarget.LENGTH) },
-                rightLabel = "Width",
-                rightValue = FeetInchParser.formatFeetInches(input.widthFt),
-                rightTag = "dim_width_tile",
-                onRightClick = { onOpenKeypad(KeypadTarget.WIDTH) },
-            )
-            DimensionTileRow(
-                leftLabel = "Thickness",
-                leftValue = "${FeetInchParser.formatDecimal(input.thicknessIn, 1)}\"",
-                leftTag = "dim_thickness_tile",
-                onLeftClick = { onOpenKeypad(KeypadTarget.THICKNESS) },
-                rightLabel = "Mix Rate",
-                rightValue = "$${FeetInchParser.formatDecimal(input.pricePerYardUsd, 0)}/yd³",
-                rightTag = "dim_price_tile",
-                onRightClick = { onOpenKeypad(KeypadTarget.PRICE_PER_YARD) },
-            )
-        }
-        PourShape.L_SHAPED_SLAB -> {
-            DimensionTileRow(
-                leftLabel = "Main Length",
-                leftValue = FeetInchParser.formatFeetInches(input.lengthFt),
-                leftTag = "dim_length_tile",
-                onLeftClick = { onOpenKeypad(KeypadTarget.LENGTH) },
-                rightLabel = "Main Width",
-                rightValue = FeetInchParser.formatFeetInches(input.widthFt),
-                rightTag = "dim_width_tile",
-                onRightClick = { onOpenKeypad(KeypadTarget.WIDTH) },
-            )
-            DimensionTileRow(
-                leftLabel = "Wing Length",
-                leftValue = FeetInchParser.formatFeetInches(input.wingLengthFt),
-                leftTag = "dim_wing_length_tile",
-                onLeftClick = { onOpenKeypad(KeypadTarget.WING_LENGTH) },
-                rightLabel = "Wing Width",
-                rightValue = FeetInchParser.formatFeetInches(input.wingWidthFt),
-                rightTag = "dim_wing_width_tile",
-                onRightClick = { onOpenKeypad(KeypadTarget.WING_WIDTH) },
-            )
-        }
-        PourShape.MONOLITHIC_SLAB -> {
-            DimensionTileRow(
-                leftLabel = "Slab Length",
-                leftValue = FeetInchParser.formatFeetInches(input.lengthFt),
-                leftTag = "dim_length_tile",
-                onLeftClick = { onOpenKeypad(KeypadTarget.LENGTH) },
-                rightLabel = "Slab Width",
-                rightValue = FeetInchParser.formatFeetInches(input.widthFt),
-                rightTag = "dim_width_tile",
-                onRightClick = { onOpenKeypad(KeypadTarget.WIDTH) },
-            )
-            val hw = FeetInchParser.formatDecimal(input.haunchWidthIn, 0)
-            val hd = FeetInchParser.formatDecimal(input.haunchDepthIn, 0)
-            DimensionTileRow(
-                leftLabel = "Slab Depth",
-                leftValue = "${FeetInchParser.formatDecimal(input.thicknessIn, 1)}\"",
-                leftTag = "dim_thickness_tile",
-                onLeftClick = { onOpenKeypad(KeypadTarget.THICKNESS) },
-                rightLabel = "Haunch W × D",
-                rightValue = "$hw\"×$hd\"",
-                rightTag = "dim_haunch_tile",
-                onRightClick = { onOpenKeypad(KeypadTarget.HAUNCH_DEPTH) },
-            )
-        }
-        PourShape.STRIP_FOOTING -> {
-            DimensionTileRow(
-                leftLabel = "Trench Run",
-                leftValue = FeetInchParser.formatFeetInches(input.lengthFt),
-                leftTag = "dim_length_tile",
-                onLeftClick = { onOpenKeypad(KeypadTarget.LENGTH) },
-                rightLabel = "Trench Width",
-                rightValue = "${FeetInchParser.formatDecimal(input.haunchWidthIn, 0)}\"",
-                rightTag = "dim_haunch_width_tile",
-                onRightClick = { onOpenKeypad(KeypadTarget.HAUNCH_WIDTH) },
-            )
-            DimensionTileRow(
-                leftLabel = "Trench Depth",
-                leftValue = "${FeetInchParser.formatDecimal(input.haunchDepthIn, 0)}\"",
-                leftTag = "dim_haunch_depth_tile",
-                onLeftClick = { onOpenKeypad(KeypadTarget.HAUNCH_DEPTH) },
-                rightLabel = "Mix Rate",
-                rightValue = "$${FeetInchParser.formatDecimal(input.pricePerYardUsd, 0)}/yd³",
-                rightTag = "dim_price_tile",
-                onRightClick = { onOpenKeypad(KeypadTarget.PRICE_PER_YARD) },
-            )
-        }
-        PourShape.SONOTUBE_PIER -> {
+        PourShape.RECTANGULAR_SLAB, PourShape.L_SHAPED_SLAB, PourShape.MONOLITHIC_SLAB ->
+            SlabDimensionFields(input = input, onOpenKeypad = onOpenKeypad)
+        PourShape.STRIP_FOOTING ->
+            StripFootingDimensionFields(input = input, onOpenKeypad = onOpenKeypad)
+        PourShape.SONOTUBE_PIER ->
             SonotubeDimensionFields(input = input, onUpdateInput = onUpdateInput, onOpenKeypad = onOpenKeypad)
-        }
     }
+}
+
+@Composable
+private fun SlabDimensionFields(
+    input: SlabElementInput,
+    onOpenKeypad: (KeypadTarget) -> Unit,
+) {
+    DimensionTileRow(
+        leftLabel = "Slab Length",
+        leftValue = FeetInchParser.formatFeetInches(input.lengthFt),
+        leftTag = "dim_length_tile",
+        onLeftClick = { onOpenKeypad(KeypadTarget.LENGTH) },
+        rightLabel = "Slab Width",
+        rightValue = FeetInchParser.formatFeetInches(input.widthFt),
+        rightTag = "dim_width_tile",
+        onRightClick = { onOpenKeypad(KeypadTarget.WIDTH) },
+    )
+    if (input.shape == PourShape.L_SHAPED_SLAB) {
+        DimensionTileRow(
+            leftLabel = "Wing Length",
+            leftValue = FeetInchParser.formatFeetInches(input.wingLengthFt),
+            leftTag = "dim_wing_length_tile",
+            onLeftClick = { onOpenKeypad(KeypadTarget.WING_LENGTH) },
+            rightLabel = "Wing Width",
+            rightValue = FeetInchParser.formatFeetInches(input.wingWidthFt),
+            rightTag = "dim_wing_width_tile",
+            onRightClick = { onOpenKeypad(KeypadTarget.WING_WIDTH) },
+        )
+    }
+    if (input.shape == PourShape.MONOLITHIC_SLAB) {
+        val hw = FeetInchParser.formatDecimal(input.haunchWidthIn, 0)
+        val hd = FeetInchParser.formatDecimal(input.haunchDepthIn, 0)
+        DimensionTileRow(
+            leftLabel = "Slab Depth",
+            leftValue = "${FeetInchParser.formatDecimal(input.thicknessIn, 1)}\"",
+            leftTag = "dim_thickness_tile",
+            onLeftClick = { onOpenKeypad(KeypadTarget.THICKNESS) },
+            rightLabel = "Haunch W × D",
+            rightValue = "$hw\"×$hd\"",
+            rightTag = "dim_haunch_tile",
+            onRightClick = { onOpenKeypad(KeypadTarget.HAUNCH_DEPTH) },
+        )
+    } else {
+        DimensionTileRow(
+            leftLabel = "Thickness",
+            leftValue = "${FeetInchParser.formatDecimal(input.thicknessIn, 1)}\"",
+            leftTag = "dim_thickness_tile",
+            onLeftClick = { onOpenKeypad(KeypadTarget.THICKNESS) },
+            rightLabel = "Mix Rate",
+            rightValue = "$${FeetInchParser.formatDecimal(input.pricePerYardUsd, 0)}/yd³",
+            rightTag = "dim_price_tile",
+            onRightClick = { onOpenKeypad(KeypadTarget.PRICE_PER_YARD) },
+        )
+    }
+}
+
+@Composable
+private fun StripFootingDimensionFields(
+    input: SlabElementInput,
+    onOpenKeypad: (KeypadTarget) -> Unit,
+) {
+    DimensionTileRow(
+        leftLabel = "Trench Run",
+        leftValue = FeetInchParser.formatFeetInches(input.lengthFt),
+        leftTag = "dim_length_tile",
+        onLeftClick = { onOpenKeypad(KeypadTarget.LENGTH) },
+        rightLabel = "Trench Width",
+        rightValue = "${FeetInchParser.formatDecimal(input.haunchWidthIn, 0)}\"",
+        rightTag = "dim_haunch_width_tile",
+        onRightClick = { onOpenKeypad(KeypadTarget.HAUNCH_WIDTH) },
+    )
+    DimensionTileRow(
+        leftLabel = "Trench Depth",
+        leftValue = "${FeetInchParser.formatDecimal(input.haunchDepthIn, 0)}\"",
+        leftTag = "dim_haunch_depth_tile",
+        onLeftClick = { onOpenKeypad(KeypadTarget.HAUNCH_DEPTH) },
+        rightLabel = "Mix Rate",
+        rightValue = "$${FeetInchParser.formatDecimal(input.pricePerYardUsd, 0)}/yd³",
+        rightTag = "dim_price_tile",
+        onRightClick = { onOpenKeypad(KeypadTarget.PRICE_PER_YARD) },
+    )
 }
 
 @Composable

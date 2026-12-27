@@ -18,37 +18,36 @@ object FeetInchParser {
     fun parseToDecimalFeet(raw: String): Double? {
         val cleaned = raw.trim().replace("ft", "'").replace("in", "\"")
         if (cleaned.isEmpty()) return null
+        val numeric = cleaned.toDoubleOrNull()?.takeIf { it >= 0.0 && it.isFinite() }
+        return numeric
+            ?: parseFeetInchesMatch(cleaned)
+            ?: parseMixedFractionMatch(cleaned)
+            ?: parsePureFractionMatch(cleaned)
+    }
 
-        cleaned.toDoubleOrNull()?.let { value ->
-            return if (value >= 0.0 && value.isFinite()) value else null
-        }
+    private fun parseFeetInchesMatch(cleaned: String): Double? {
+        val match = FEET_INCHES_REGEX.matchEntire(cleaned) ?: return null
+        val feet = match.groupValues[1].toDoubleOrNull() ?: return null
+        val wholeIn = match.groupValues[2].toDoubleOrNull() ?: 0.0
+        val num = match.groupValues[3].toDoubleOrNull() ?: 0.0
+        val den = match.groupValues[4].toDoubleOrNull() ?: 1.0
+        val total = if (den > 0.0) feet + (wholeIn + num / den) / 12.0 else null
+        return total?.takeIf { it >= 0.0 && it.isFinite() }
+    }
 
-        FEET_INCHES_REGEX.matchEntire(cleaned)?.let { match ->
-            val feet = match.groupValues[1].toDoubleOrNull() ?: return null
-            val wholeIn = match.groupValues[2].toDoubleOrNull() ?: 0.0
-            val num = match.groupValues[3].toDoubleOrNull() ?: 0.0
-            val den = match.groupValues[4].toDoubleOrNull() ?: 1.0
-            if (den <= 0.0) return null
-            val totalFeet = feet + (wholeIn + num / den) / 12.0
-            return if (totalFeet >= 0.0 && totalFeet.isFinite()) totalFeet else null
-        }
+    private fun parseMixedFractionMatch(cleaned: String): Double? {
+        val match = FRACTION_ONLY_REGEX.matchEntire(cleaned) ?: return null
+        val whole = match.groupValues[1].toDoubleOrNull() ?: return null
+        val num = match.groupValues[2].toDoubleOrNull() ?: return null
+        val den = match.groupValues[3].toDoubleOrNull() ?: return null
+        return if (den > 0.0) (whole + num / den) / 12.0 else null
+    }
 
-        FRACTION_ONLY_REGEX.matchEntire(cleaned)?.let { match ->
-            val whole = match.groupValues[1].toDoubleOrNull() ?: return null
-            val num = match.groupValues[2].toDoubleOrNull() ?: return null
-            val den = match.groupValues[3].toDoubleOrNull() ?: return null
-            if (den <= 0.0) return null
-            return (whole + num / den) / 12.0
-        }
-
-        PURE_FRACTION_REGEX.matchEntire(cleaned)?.let { match ->
-            val num = match.groupValues[1].toDoubleOrNull() ?: return null
-            val den = match.groupValues[2].toDoubleOrNull() ?: return null
-            if (den <= 0.0) return null
-            return (num / den) / 12.0
-        }
-
-        return null
+    private fun parsePureFractionMatch(cleaned: String): Double? {
+        val match = PURE_FRACTION_REGEX.matchEntire(cleaned) ?: return null
+        val num = match.groupValues[1].toDoubleOrNull() ?: return null
+        val den = match.groupValues[2].toDoubleOrNull() ?: return null
+        return if (den > 0.0) (num / den) / 12.0 else null
     }
 
     fun formatFeetInches(decimalFeet: Double): String {
@@ -73,7 +72,10 @@ object FeetInchParser {
         }
     }
 
-    fun formatDecimal(value: Double, decimals: Int = 2): String {
+    fun formatDecimal(
+        value: Double,
+        decimals: Int = 2,
+    ): String {
         val factor =
             when (decimals) {
                 0 -> 1.0
