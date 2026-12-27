@@ -31,6 +31,10 @@ appId: com.northfield.slabyard
     id: "monolithic_rebar_canvas"
 - tapOn:
     id: "canvas_inc_primary"
+- scrollUntilVisible:
+    element:
+      id: "save_to_ledger_button"
+    direction: UP
 - tapOn:
     id: "save_to_ledger_button"
 
