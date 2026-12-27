@@ -138,7 +138,10 @@ private fun ProBillingCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                    Text(stringResource(R.string.offline_pro_preview_title), style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        stringResource(R.string.offline_pro_preview_title),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
                     Text(
                         stringResource(R.string.settings_offline_preview_desc),
                         style = MaterialTheme.typography.bodySmall,

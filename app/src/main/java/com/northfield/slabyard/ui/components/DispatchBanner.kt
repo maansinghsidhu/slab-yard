@@ -101,7 +101,11 @@ private fun DispatchBannerHeader(
         }
         Column(horizontalAlignment = Alignment.End) {
             Text(
-                text = stringResource(R.string.banner_order_yards_fmt, FeetInchParser.formatDecimal(result.orderCubicYards)),
+                text =
+                    stringResource(
+                        R.string.banner_order_yards_fmt,
+                        FeetInchParser.formatDecimal(result.orderCubicYards),
+                    ),
                 style = TabularMetricLarge,
                 color = colors.primary,
                 modifier = Modifier.testTag("order_yards_value"),

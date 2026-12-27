@@ -207,37 +207,53 @@ private fun ActiveJobSummaryCard(
                     )
                 }
             }
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(
-                    onClick = onGenerateProPdfBid,
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("generate_pdf_bid_button"),
-                ) {
-                    Icon(Icons.Default.PictureAsPdf, contentDescription = null)
-                    val pdfLabel =
-                        if (state.entitlement.isPro) {
-                            stringResource(R.string.ledger_export_pdf_bid)
-                        } else {
-                            stringResource(R.string.ledger_pdf_bid_pro)
-                        }
-                    Text(" $pdfLabel")
+            ActiveJobExportActions(
+                isPro = state.entitlement.isPro,
+                onGenerateProPdfBid = onGenerateProPdfBid,
+                onExportCsv = onExportCsv,
+                onExportBackupJson = onExportBackupJson,
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ActiveJobExportActions(
+    isPro: Boolean,
+    onGenerateProPdfBid: () -> Unit,
+    onExportCsv: () -> Unit,
+    onExportBackupJson: () -> Unit,
+) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = onGenerateProPdfBid,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("generate_pdf_bid_button"),
+        ) {
+            Icon(Icons.Default.PictureAsPdf, contentDescription = null)
+            val pdfLabel =
+                if (isPro) {
+                    stringResource(R.string.ledger_export_pdf_bid)
+                } else {
+                    stringResource(R.string.ledger_pdf_bid_pro)
                 }
-                FilledTonalButton(
-                    onClick = onExportCsv,
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("export_csv_button"),
-                ) {
-                    Icon(Icons.Default.Share, contentDescription = null)
-                    Text(" ${stringResource(R.string.ledger_export_csv)}")
-                }
-                OutlinedButton(
-                    onClick = onExportBackupJson,
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("export_json_button"),
-                ) {
-                    Text(stringResource(R.string.ledger_export_json))
-                }
-            }
+            Text(" $pdfLabel")
+        }
+        FilledTonalButton(
+            onClick = onExportCsv,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("export_csv_button"),
+        ) {
+            Icon(Icons.Default.Share, contentDescription = null)
+            Text(" ${stringResource(R.string.ledger_export_csv)}")
+        }
+        OutlinedButton(
+            onClick = onExportBackupJson,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("export_json_button"),
+        ) {
+            Text(stringResource(R.string.ledger_export_json))
         }
     }
 }

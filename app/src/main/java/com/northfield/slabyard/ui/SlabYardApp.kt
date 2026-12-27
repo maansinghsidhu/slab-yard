@@ -104,35 +104,9 @@ fun SlabYardApp(viewModel: SlabYardViewModel) {
                 contentWindowInsets = WindowInsets.safeDrawing,
                 snackbarHost = { SnackbarHost(snackbarHostState) },
                 topBar = {
-                    TopAppBar(
-                        title = {
-                            Text(
-                                text = stringResource(R.string.brand_header_title),
-                                style = MaterialTheme.typography.headlineSmall,
-                            )
-                        },
-                        colors =
-                            TopAppBarDefaults.topAppBarColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                                titleContentColor = MaterialTheme.colorScheme.onSurface,
-                            ),
-                        actions = {
-                            TextButton(
-                                onClick = { viewModel.openPaywall() },
-                                modifier = Modifier.testTag("top_pro_badge_button"),
-                            ) {
-                                Text(
-                                    text =
-                                        if (state.entitlement.isPro) {
-                                            stringResource(R.string.badge_pro_active)
-                                        } else {
-                                            stringResource(R.string.badge_pro)
-                                        },
-                                    color = MaterialTheme.colorScheme.primary,
-                                    style = MaterialTheme.typography.labelLarge,
-                                )
-                            }
-                        },
+                    SlabYardTopBar(
+                        isPro = state.entitlement.isPro,
+                        onOpenPaywall = viewModel::openPaywall,
                     )
                 },
                 bottomBar = {
@@ -165,6 +139,44 @@ fun SlabYardApp(viewModel: SlabYardViewModel) {
             }
         }
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SlabYardTopBar(
+    isPro: Boolean,
+    onOpenPaywall: () -> Unit,
+) {
+    TopAppBar(
+        title = {
+            Text(
+                text = stringResource(R.string.brand_header_title),
+                style = MaterialTheme.typography.headlineSmall,
+            )
+        },
+        colors =
+            TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                titleContentColor = MaterialTheme.colorScheme.onSurface,
+            ),
+        actions = {
+            TextButton(
+                onClick = onOpenPaywall,
+                modifier = Modifier.testTag("top_pro_badge_button"),
+            ) {
+                Text(
+                    text =
+                        if (isPro) {
+                            stringResource(R.string.badge_pro_active)
+                        } else {
+                            stringResource(R.string.badge_pro)
+                        },
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
+        },
+    )
 }
 
 @Composable
