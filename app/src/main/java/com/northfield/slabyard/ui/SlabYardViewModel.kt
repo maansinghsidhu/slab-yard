@@ -172,7 +172,7 @@ class SlabYardViewModel(
             )
         }.stateIn(
             scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
+            started = SharingStarted.Eagerly,
             initialValue = SlabYardUiState(),
         )
 
@@ -400,10 +400,12 @@ class SlabYardViewModel(
 
     fun buildDispatcherSummaryText(): String {
         val state = uiState.value
+        val input = localClipboardFlow.value ?: state.clipboardInput
+        val result = ConcreteMathEngine.calculate(input)
         return PourExportCodec.buildDispatcherSummaryText(
             projectName = state.activeProject.name,
-            input = state.clipboardInput,
-            result = state.calculation,
+            input = input,
+            result = result,
         )
     }
 

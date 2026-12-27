@@ -53,8 +53,7 @@ class FirebaseAiTakeoffRepository(
             isLenient = true
         }
 
-    override suspend fun parsePhotoToTakeoff(imageUri: Uri?): AiTakeoffDraft =
-        withContext(Dispatchers.IO) {
+    override suspend fun parsePhotoToTakeoff(imageUri: Uri?): AiTakeoffDraft = withContext(Dispatchers.IO) {
             if (imageUri == null) {
                 return@withContext buildOfflineSampleTakeoff()
             }

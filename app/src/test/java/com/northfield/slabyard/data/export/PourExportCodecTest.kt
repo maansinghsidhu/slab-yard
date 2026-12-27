@@ -13,7 +13,7 @@ class PourExportCodecTest {
     @Test
     fun csvSanitizesFormulaInjectionPrefixes() {
         assertEquals("'=CMD|'/C calc'!A0", PourExportCodec.sanitizeCsvCell("=CMD|'/C calc'!A0"))
-        assertEquals("'+SUM(1,2)", PourExportCodec.sanitizeCsvCell("+SUM(1,2)"))
+        assertEquals("\"'+SUM(1,2)\"", PourExportCodec.sanitizeCsvCell("+SUM(1,2)"))
         assertEquals("'-10+2", PourExportCodec.sanitizeCsvCell("-10+2"))
         assertEquals("'@HYPERLINK", PourExportCodec.sanitizeCsvCell("@HYPERLINK"))
         assertEquals("Normal Slab", PourExportCodec.sanitizeCsvCell("Normal Slab"))

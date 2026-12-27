@@ -51,6 +51,7 @@ class SlabYardUiTest {
         composeRule.onNodeWithTag("top_pro_badge_button").performClick()
         composeRule.onNodeWithTag("pro_upgrade_sheet").assertIsDisplayed()
         composeRule.onNodeWithTag("debug_pro_preview_toggle").performScrollTo().performClick()
+        composeRule.onNodeWithText("Close").performScrollTo().performClick()
         composeRule.onNodeWithText("PRO ACTIVE").assertIsDisplayed()
     }
 }
